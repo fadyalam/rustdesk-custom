@@ -23,7 +23,7 @@ def gate(env):
     require(channel in FILES,'invalid entry channel')
     ref=env.get('GITHUB_REF','')
     repo=env.get('GITHUB_REPOSITORY')
-    require(repo=='billradar/rustdesk-custom' and env.get('GITHUB_EVENT_NAME')=='workflow_dispatch'
+    require(repo=='fadyalamrustdesk-custom' and env.get('GITHUB_EVENT_NAME')=='workflow_dispatch'
             and ref.startswith('refs/heads/') and ref!='refs/heads/main'
             and env.get('GITHUB_WORKFLOW_REF')==repo+'/.github/workflows/'+FILES[channel]+'@'+ref,
             'explicit manual non-main entry required')
