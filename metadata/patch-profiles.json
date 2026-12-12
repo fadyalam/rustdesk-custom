@@ -44,17 +44,18 @@
     },
     "rd-1.5.5-c8fcee54-candidate": {
       "patchset": "v4",
-      "stable_allowed": false
+      "stable_allowed": true
     },
     "rd-1.5.5-ci-family": {
       "patchset": "v4",
-      "stable_allowed": false
+      "stable_allowed": true
     }
   },
   "exact_versions": {
     "1.5.0": "rd-1.5.0",
     "1.5.1": "rd-1.5.1",
     "1.5.3": "rd-1.5.3"
+    "1.5.5": "rd-1.5.5-c8fcee54-candidate"
   },
   "retired_patchsets": [
     "v1",
