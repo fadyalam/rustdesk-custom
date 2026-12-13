@@ -492,8 +492,7 @@ def main():
         if required:outputs.update({k:p[k] for k in ('flutter','bridge_flutter','bridge_rust','cargo_expand','frb')})
         if os.environ.get('GITHUB_OUTPUT'):
             with open(os.environ['GITHUB_OUTPUT'],'a') as stream:
-                for key,value in outputs.items():stream.write(key+'='+str(value)+'
-')
+                for key,value in outputs.items():stream.write(key+'='+str(value)+'\n')
         print('Reviewed Mac ARM bridge requirement: '+outputs['required'])
 
 
