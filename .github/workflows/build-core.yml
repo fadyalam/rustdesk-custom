@@ -88,8 +88,8 @@ jobs:
         set -euo pipefail
         android_matrix='{"include":[]}'
         android_count=0
-        other_platform_matrix=$(jq -c '{include: [.selected[] | select((.platform == "macos" and .arch == "aarch64") or (.platform == "windows" and .arch == "aarch64"))]}' .work/target-plan.json)
-        other_platform_count=$(jq '[.selected[] | select((.platform == "macos" and .arch == "aarch64") or (.platform == "windows" and .arch == "aarch64"))] | length' .work/target-plan.json)
+        other_platform_matrix=$(jq -c '{include: [.selected[] | select(.platform == "macos" or (.platform == "windows" and .arch == "aarch64"))]}' .work/target-plan.json)
+        other_platform_count=$(jq '[.selected[] | select(.platform == "macos" or (.platform == "windows" and .arch == "aarch64"))] | length' .work/target-plan.json)
         echo "android_matrix=$android_matrix" >> "$GITHUB_OUTPUT"
         echo "android_count=$android_count" >> "$GITHUB_OUTPUT"
         echo "other_platform_matrix=$other_platform_matrix" >> "$GITHUB_OUTPUT"
@@ -318,7 +318,7 @@ jobs:
         retention-days: 14
     needs: [plan, windows-helper]
   platforms:
-    name: Build macOS ARM64 and Windows ARM64 targets
+    name: Build macOS and Windows ARM64 targets
     needs: plan
     if: inputs.android_only != true && inputs.windows_only != true && needs.plan.outputs.other_platform_count != '0'
     strategy:
