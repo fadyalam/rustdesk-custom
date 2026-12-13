@@ -274,7 +274,8 @@ def original(tree):
     if actual==bridge_recipe.LOCKED_SOURCE:
         p,job=locked_original(tree)
         return locked_production_profile(p),job
-    paths=set(FILES+CRITICAL_FILES+['.github/workflows/flutter-build.yml',bridge_recipe.PATCH])
+    android_files = ['flutter/build_android_deps.sh','flutter/ndk_arm64.sh','flutter/ndk_arm.sh','flutter/ndk_x64.sh','flutter/android/app/build.gradle']
+    paths=set(FILES+CRITICAL_FILES+android_files+['.github/workflows/flutter-build.yml',bridge_recipe.PATCH])
     with tempfile.TemporaryDirectory(prefix='macos-arm64-recipe-') as tmp:
         root=Path(tmp)
         subprocess.run(['git','-C',str(root),'init','-q'],check=True)
