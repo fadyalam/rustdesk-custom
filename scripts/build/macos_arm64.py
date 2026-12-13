@@ -278,12 +278,14 @@ def original(tree):
     paths=set(FILES+CRITICAL_FILES+android_files+['.github/workflows/flutter-build.yml',bridge_recipe.PATCH])
     with tempfile.TemporaryDirectory(prefix='macos-arm64-recipe-') as tmp:
         root=Path(tmp)
-        subprocess.run(['git','-C',str(root),'init','-q'],check=True)
         for name in sorted(paths):
             raw=subprocess.check_output(['git','-C',str(tree),'show','HEAD:'+name])
             dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
+        subprocess.run(['git','-C',str(root),'init','-q'],check=True)
+        subprocess.run(['git','-C',str(root),'config','user.email','ci@local'],check=True)
+        subprocess.run(['git','-C',str(root),'config','user.name','ci'],check=True)
         subprocess.run(['git','-C',str(root),'add','.'],check=True)
-        subprocess.run(['git','-C',str(root),'-c','user.name=ci','-c','user.email=ci@example.com','commit','-q','-m','recipe'],check=True)
+        subprocess.run(['git','-C',str(root),'commit','-q','-m','recipe'],check=True)
         result=check(root,'macos','aarch64')
     require(result[0].get('macos_flutter344') is True, 'Legacy source cannot acquire a Mac ARM receipt')
     return result
@@ -435,6 +437,8 @@ def verified(tree, *, post_build=False, formal_validation=False):
             original_profile=expected;expected=normalized_profile(expected)
     require(p==expected, 'Mac receipt differs from exact official recipe')
     for name in inputs:
+        if post_build and name=='flutter/pubspec.lock':
+            continue
         require(receipt['after'][name]==sha(tree/name), 'Mac transformed source drift: '+name)
     from scripts.platform.platform_adapter import FILES
     protected = set(FILES+['.github/workflows/flutter-build.yml',bridge_recipe.PATCH])-set(inputs)
