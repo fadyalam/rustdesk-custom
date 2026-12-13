@@ -277,9 +277,12 @@ def original(tree):
     paths=set(FILES+CRITICAL_FILES+['.github/workflows/flutter-build.yml',bridge_recipe.PATCH])
     with tempfile.TemporaryDirectory(prefix='macos-arm64-recipe-') as tmp:
         root=Path(tmp)
+        subprocess.run(['git','-C',str(root),'init','-q'],check=True)
         for name in sorted(paths):
             raw=subprocess.check_output(['git','-C',str(tree),'show','HEAD:'+name])
             dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
+        subprocess.run(['git','-C',str(root),'add','.'],check=True)
+        subprocess.run(['git','-C',str(root),'-c','user.name=ci','-c','user.email=ci@example.com','commit','-q','-m','recipe'],check=True)
         result=check(root,'macos','aarch64')
     require(result[0].get('macos_flutter344') is True, 'Legacy source cannot acquire a Mac ARM receipt')
     return result
