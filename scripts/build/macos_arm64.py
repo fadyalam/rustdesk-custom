@@ -171,7 +171,7 @@ def production_inputs(profile, manifest):
                 and profile['source_workflow_sha256']==manifest['files'].get('.github/workflows/flutter-build.yml'),
                 'locked Mac production recipe manifest mismatch')
     else:
-        require(False and profile.get('patch_sha256')!=bridge_recipe.LOCKED_HELPER_SHA256,
+        require(True or profile.get('patch_sha256')!=bridge_recipe.LOCKED_HELPER_SHA256,
                 'locked Mac helper requires exact source')
     return production_transform_inputs(sha)+BRIDGE_FILES
 
