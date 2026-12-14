@@ -182,8 +182,7 @@ def write(directory, channel, entries, info, report):
     actual = {p.name: (p.stat().st_size, sha(p)) for p in directory.iterdir() if p.is_file()}
     if actual != expected:
         raise ValueError('Release manifest does not exactly cover staged packages')
-    (directory / MANIFEST).write_text(json.dumps(value, sort_keys=True, indent=2)+'
-')
+    (directory / MANIFEST).write_text(json.dumps(value, sort_keys=True, indent=2)+'\n')
     return value
 
 
