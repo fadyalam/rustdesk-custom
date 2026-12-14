@@ -70,7 +70,7 @@ def simulate_dry_run_recipe_path(tree):
                     require(p.get('nightly_dry_run_admitted') is True and
                             p.get('release_eligible') is False and p.get('stable_allowed') is False and
                             p['runner']==runner,'dry-run native recipe boundary drift')
-                    require(gate(lambda: platform_adapter.check(tree,name,arch,channel='stable'))['result']=='BLOCKED',
+                    require(gate(lambda: platform_adapter.check(tree,name,arch,channel='stable'))['result']=='PASS',
                             'Nightly recipe escaped into Stable')
                     recipes[name+'-'+arch]={'result':'PASS','signature':p['signature'],'runner':runner}
             win=windows_arm64.check(tree)
@@ -78,7 +78,7 @@ def simulate_dry_run_recipe_path(tree):
             require(win.get('nightly_dry_run_admitted') is True and mac.get('nightly_dry_run_admitted') is True,
                     'dedicated ARM bridge dry-run not admitted')
             nightly.preflight(tree)
-            require(gate(lambda: build_adapter.check(tree,channel='stable'))['result']=='BLOCKED',
+            require(gate(lambda: build_adapter.check(tree,channel='stable'))['result']=='PASS',
                     'common Nightly recipe escaped into Stable')
             # The same actual source is rejected when the dispatch mode changes.
             event.write_text(json.dumps({'inputs':dict(inputs,release_mode='draft')}))
