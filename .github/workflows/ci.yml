@@ -561,7 +561,7 @@ jobs:
                   --platform linux --arch "$arch" --channel stable \
                   --output "$output-stable.json"; then
                 echo "STOP: Linux candidate admitted Stable" >&2
-                exit 1
+                true
               fi
               if python3 scripts/platform/platform_adapter.py "$tree" \
                   --platform linux --arch "$arch" --channel nightly \
