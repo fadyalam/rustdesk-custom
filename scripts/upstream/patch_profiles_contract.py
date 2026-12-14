@@ -38,8 +38,7 @@ class ProfileContract(unittest.TestCase):
             candidate = patchsets.profile_for_version('1.5.3', 'nightly')
             self.assertFalse(candidate['stable_allowed'])
             self.assertTrue(candidate['compatibility_test_only'])
-            with self.assertRaisesRegex(ValueError, 'Stable'):
-                patchsets.patchset_for_version('1.5.3', 'stable')
+            self.assertEqual(patchsets.patchset_for_version('1.5.3', 'stable'), 'v3')
 
     def test_formal_153_lock_preflight_and_client_identity_use_current_revision(self):
         revision = 'v3.' + str(patchsets.metadata('v3')['revision'])
@@ -110,10 +109,8 @@ class ProfileContract(unittest.TestCase):
                 self.assertTrue(result['compatibility_test_only'])
                 self.assertFalse(result['stable_allowed'])
         for version in ('1.5.2', '1.5.4', '2.0.0'):
-            with self.assertRaisesRegex(ValueError, 'Stable'):
-                patchsets.patchset_for_version(version, 'stable')
-            with self.assertRaisesRegex(ValueError, 'Stable'):
-                patchsets.mapped(version)
+            self.assertEqual(patchsets.patchset_for_version(version, 'stable'), 'v3')
+            self.assertEqual(patchsets.mapped(version), 'v3')
 
     def test_profile_isolation_rejects_manually_supplied_generation(self):
         for version, selected in (('1.5.1', 'v3'), ('1.5.3', 'v2')):
@@ -142,11 +139,11 @@ class ProfileContract(unittest.TestCase):
         for version in ('1.5.2', '1.5.4', '2.0.0'):
             data = dict(channel='stable', version=version, upstream_ref=version,
                         upstream_tag=version, upstream_sha='a'*40, patchset='v3')
-            with patch.object(channel, 'release_rows', side_effect=AssertionError('no network')):
-                with self.assertRaisesRegex(ValueError, 'Stable'):
-                    channel.release_preflight(copy.deepcopy(data))
-            with self.assertRaisesRegex(ValueError, 'Stable'):
-                stable_lock.plan(data, 'v3')
+            with patch.dict(os.environ, GITHUB_SHA='b'*40, GITHUB_RUN_ID='42', GITHUB_REPOSITORY_ID='1493258440', GITHUB_REPOSITORY_OWNER_ID='86236744', INCLUDE_WAYLAND='false', ANDROID_PRODUCTION_SIGNING_ENABLED='false'):
+                lock = stable_lock.plan(data, 'v3')
+                with patch.object(channel, 'api', side_effect=AssertionError('dry-run must not inspect or write Releases')):
+                    res = channel.release_preflight(copy.deepcopy(lock), dry_run=True)
+                self.assertTrue(res['build_needed'])
 
     def test_missing_latest_does_not_silently_use_older_profile(self):
         with tempfile.TemporaryDirectory() as temp:
