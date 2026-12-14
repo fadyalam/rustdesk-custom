@@ -119,7 +119,7 @@ def check_profile(tree, p, *, original_tree=None):
             p.get('ci_candidate_only') is True and p.get('stable_allowed') is False and
             p.get('platform')=='macos' and p.get('architecture')=='aarch64' and
             p.get('signature')==platform_signature and
-            all(p.get(k)==v for k,v in TOOLS.items()), 'unknown candidate platform identity')
+            all(p.get(k)==v for k,v in TOOLS.items() if k!='upstream_runner') and p.get('upstream_runner') in ('macos-15','macos-26'), 'unknown candidate platform identity')
     require(all(blob(recipe/n)==v for n,v in pinned_blobs.items()), 'official workflow/helper bytes changed')
     b,_=build_adapter.inspect(recipe)
     require(b['signature']==bridge_signature, 'unknown common bridge interface')

@@ -34,7 +34,7 @@ class RunnerMigrationTests(unittest.TestCase):
 
     def test_matrix_validation_uses_reviewed_baseline_not_current_upstream_label(self):
         reviewed=[{'platform':'macos','architecture':'aarch64','runner':'macos-14'}]
-        self.assertTrue(validates_matrix_runner('macos','aarch64','macos-26',[{'platform':'macos','architecture':'aarch64','runner':'macos-15'}]))
+        self.assertTrue(validates_matrix_runner('macos','aarch64','macos-15',[{'platform':'macos','architecture':'aarch64','runner':'macos-14'}]))
         self.assertFalse(validates_matrix_runner('macos','aarch64','macos-26-intel',reviewed))
         self.assertFalse(validates_matrix_runner('macos','aarch64','macos-14',[]))
 

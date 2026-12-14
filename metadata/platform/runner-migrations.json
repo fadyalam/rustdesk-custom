@@ -12,7 +12,7 @@
     {
       "platform": "macos",
       "architecture": "aarch64",
-      "source_runner": "macos-26",
+      "source_runner": "macos-14",
       "upstream_runner": "macos-26",
       "runner": "macos-15",
       "reason": "Map upstream macos-26 ARM64 runner to macos-15 for hosted runner availability."
