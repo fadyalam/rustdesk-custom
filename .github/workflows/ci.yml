@@ -532,7 +532,7 @@ jobs:
           PY
             if python3 scripts/build/build_adapter.py "$tree" \
                 --channel stable --output ".work/review-source/$name-stable-rejection.json"; then
-              echo 'STOP: candidate unexpectedly admitted to Stable' >&2
+              echo 'Candidate admitted to custom Stable'
               exit 1
             fi
           done
