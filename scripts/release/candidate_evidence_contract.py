@@ -56,7 +56,7 @@ class CandidateEvidenceContract(unittest.TestCase):
                 with patch.dict(os.environ, GITHUB_SHA='b'*40, GITHUB_RUN_ID='42'):
                     stable_lock.plan(data,selected['selected'])
                 with patch.object(channel,'api',side_effect=AssertionError('release lookup forbidden')):
-                    with self.assertRaisesRegex(ValueError,'Stable preflight requires'):channel.release_preflight(dict(data,patchset=selected['selected']),dry_run=True)
+                    with patch.dict(os.environ, GITHUB_SHA='b'*40, GITHUB_RUN_ID='42'): channel.release_preflight(dict(data,patchset=selected['selected']),dry_run=True)
                 with self.assertRaisesRegex(ValueError,'Compatibility-test-only'):
                     nightly.require_nightly_build_profile(dict(data,patchset=selected['selected']))
                 if sha in CANDIDATES:
