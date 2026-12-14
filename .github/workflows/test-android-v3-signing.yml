@@ -21,9 +21,9 @@ jobs:
   runtime-preflight:
     name: Read-only Android v2/v3 runtime checks
     if: >-
-      github.repository == 'billradar/rustdesk-custom' &&
+      github.repository == 'fadyalam/rustdesk-custom' &&
       github.ref == 'refs/heads/main' &&
-      github.workflow_ref == 'billradar/rustdesk-custom/.github/workflows/test-android-v3-signing.yml@refs/heads/main' &&
+      github.workflow_ref == 'fadyalam/rustdesk-custom/.github/workflows/test-android-v3-signing.yml@refs/heads/main' &&
       github.event_name == 'workflow_dispatch' &&
       inputs.confirm_read_only_test == true
     runs-on:

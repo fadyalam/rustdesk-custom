@@ -6,7 +6,7 @@
       "upstream_version": "1.5.5",
       "reviewed_reference_sha": "c8fcee54fa301850cbe22190e0c2dc38ba4f67bf",
       "evidence": {
-        "repository": "billradar/rustdesk-custom",
+        "repository": "fadyalam/rustdesk-custom",
         "pr": 291,
         "head_sha": "4a3fd15c7213d93b177ae1ab25d50dbcc21fd98f",
         "validation_merge_sha": "8dfe6ee1271e08b49b2504c0608eae945e068793",

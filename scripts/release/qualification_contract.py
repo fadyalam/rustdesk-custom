@@ -195,7 +195,7 @@ class AggregateTests(unittest.TestCase):
                 (folder/'build-info.json').write_text(json.dumps(info))
                 for name in ('standard-rustdesk-1.5.3-aarch64-0.aarch64.rpm','standard-rustdesk-1.5.3-aarch64-0.aarch64-suse.rpm'):(packages/name).write_bytes(name.encode())
                 target=dict(id='linux-aarch64-standard',platform='linux',arch='aarch64',variant='standard',required=True,support_status='SUPPORTED')
-                env=dict(GITHUB_REPOSITORY='billradar/rustdesk-custom',UPSTREAM_EXPECTED_SHA='a'*40,PATCHSET=generation,GITHUB_RUN_ID='123',GITHUB_SHA='b'*40,INCLUDE_WAYLAND='false')
+                env=dict(GITHUB_REPOSITORY='fadyalam/rustdesk-custom',UPSTREAM_EXPECTED_SHA='a'*40,PATCHSET=generation,GITHUB_RUN_ID='123',GITHUB_SHA='b'*40,INCLUDE_WAYLAND='false')
                 with patch.dict(os.environ,env),patch.object(qualification,'ROOT',root),patch.object(qualification,'plan',return_value={'selected':[target]}),patch.object(platform_package,'validate'),contextlib.redirect_stdout(io.StringIO()):qualification.aggregate(root/'inputs','nightly',False,release_context={'official_run_id':'17','official_run_url':'https://github.com/rustdesk/rustdesk/actions/runs/17'})
                 assets=root/'.work/qualification-aggregate/assets'
                 suffix='-0.aarch64' if generation=='v2' else ''
@@ -247,7 +247,7 @@ class AggregateTests(unittest.TestCase):
             (folder/'build-info.json').write_text(json.dumps(info))
             (packages/'standard-rustdesk-1.5.1-x86_64.deb').write_bytes(b'validated package')
             target=dict(id='linux-x86_64-standard',platform='linux',arch='x86_64',variant='standard',required=True,support_status='SUPPORTED')
-            env=dict(GITHUB_REPOSITORY='billradar/rustdesk-custom',UPSTREAM_EXPECTED_SHA='a'*40,PATCHSET='v2',GITHUB_RUN_ID='123',GITHUB_SHA='b'*40,INCLUDE_WAYLAND='false')
+            env=dict(GITHUB_REPOSITORY='fadyalam/rustdesk-custom',UPSTREAM_EXPECTED_SHA='a'*40,PATCHSET='v2',GITHUB_RUN_ID='123',GITHUB_SHA='b'*40,INCLUDE_WAYLAND='false')
             with patch.dict(os.environ,env),patch.object(qualification,'ROOT',root),patch.object(qualification,'plan',return_value={'selected':[target]}),patch.object(platform_package,'validate'),contextlib.redirect_stdout(io.StringIO()):
                 report=qualification.aggregate(root/'inputs','nightly',False,release_context={'official_run_id':'17','official_run_url':'https://github.com/rustdesk/rustdesk/actions/runs/17'})
             self.assertEqual(report['result'],'PASS')

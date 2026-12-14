@@ -14,7 +14,7 @@ from scripts.release.channel import build_identity, release_preflight, wayland_i
 from scripts.upstream.patchsets import ROOT, V2_BOUNDARY, version_tuple, patch_hash, patchset_for_version
 from scripts.upstream.resolve import api, choose_stable
 
-REPOSITORY = 'billradar/rustdesk-custom'
+REPOSITORY = 'fadyalam/rustdesk-custom'
 WORKFLOW = 'tag.yml'
 MAX_ATTEMPTS = 3
 

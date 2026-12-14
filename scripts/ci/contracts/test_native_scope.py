@@ -38,7 +38,7 @@ class NativeScopeTests(unittest.TestCase):
     def test_docs_no_native(self):
         with self.assertRaises(ValueError):verify_plan(self.p(['README.md']),MATRIX,SHA)
     def test_context(self):
-        repo='billradar/rustdesk-custom';ref='refs/pull/7/merge'
+        repo='fadyalam/rustdesk-custom';ref='refs/pull/7/merge'
         env={'GITHUB_ACTIONS':'true','GITHUB_REPOSITORY':repo,'GITHUB_REF':ref,'GITHUB_WORKFLOW_REF':f'{repo}/.github/workflows/ci.yml@{ref}','BUILD_CHANNEL':'ci','BUILD_CONFIGURATION':'TEST ONLY','PATCHSET':'v4','GITHUB_EVENT_NAME':'pull_request','GITHUB_HEAD_REF':'refactor/cif-core'}
         event={'number':7,'pull_request':{'head':{'repo':{'full_name':repo},'ref':'refactor/cif-core'},'base':{'ref':'main'}}}
         self.assertTrue(cif_context(env,event))

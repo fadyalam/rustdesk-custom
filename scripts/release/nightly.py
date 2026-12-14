@@ -21,7 +21,7 @@ from scripts.release.coordinator_lite import from_hashes as lite_identity, patch
 from scripts.upstream.resolve import api
 from scripts.upstream.patchsets import profile_for_version, patch_hash
 
-REPO = 'billradar/rustdesk-custom'
+REPO = 'fadyalam/rustdesk-custom'
 OFFICIAL = 'rustdesk/rustdesk'
 ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / '.work/qualification-aggregate/assets'

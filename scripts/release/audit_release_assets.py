@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
-REPO = "billradar/rustdesk-custom"
+REPO = "fadyalam/rustdesk-custom"
 RELEASE_IDS = (432254527, 431170313, 430489827)
 HEX = re.compile(r"^[0-9a-f]{64}$")
 MAX_BYTES = 150 * 1024 * 1024

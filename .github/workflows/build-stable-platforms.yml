@@ -34,8 +34,8 @@ jobs:
         CHANNEL: ${{ inputs.channel }}
       run: |
         python3 scripts/release/qualification.py plan --channel "$CHANNEL"
-        matrix=$(jq -c '{include: [.selected[] | select(.platform != "android" and .platform != "windows")]}' .work/target-plan.json)
-        count=$(jq '[.selected[] | select(.platform != "android" and .platform != "windows")] | length' .work/target-plan.json)
+        matrix=$(jq -c '{include: [.selected[] | select(.platform == "macos")]}' .work/target-plan.json)
+        count=$(jq '[.selected[] | select(.platform == "macos")] | length' .work/target-plan.json)
         echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
         echo "count=$count" >> "$GITHUB_OUTPUT"
     - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
@@ -104,7 +104,7 @@ jobs:
           .work/macos-arm64-bridge/macos-arm64-bridge-info.json
         if-no-files-found: error
   platforms:
-    name: Build Linux and macOS targets
+    name: Build macOS targets
     needs: [plan, macos-arm64-bridge]
     strategy:
       fail-fast: false

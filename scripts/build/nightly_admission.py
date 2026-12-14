@@ -10,7 +10,7 @@ import re
 from scripts.build import nightly_recipe_review as review
 
 SOURCE=review.SOURCE
-REPOSITORY='billradar/rustdesk-custom'
+REPOSITORY='fadyalam/rustdesk-custom'
 EVIDENCE_HEAD='b9389a428325955fdfd5f5c7a4e7349f9c598f23'
 EVIDENCE_RUN=47997323914
 AGGREGATES={

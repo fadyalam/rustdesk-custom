@@ -244,7 +244,7 @@ class ProductionGateTests(ReleaseGateTests):
     def payload(self, folder, variant):
         info = super().payload(folder, variant)
         info.update(configuration='PRODUCTION', configuration_validation='PASS',
-                    custom_repository='billradar/rustdesk-custom', architecture='x86_64',
+                    custom_repository='fadyalam/rustdesk-custom', architecture='x86_64',
                     server_config_fingerprint='e'*64,
                     password_configuration_validation='PASS',
                     password_validation_method='built-dll-native-bridge')

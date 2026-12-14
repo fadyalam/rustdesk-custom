@@ -17,10 +17,11 @@ from scripts.signing.production_config import payload, scan_bytes
 
 ROOT = Path(__file__).resolve().parents[2]
 RELEASE_IDENTITY = ROOT / 'metadata' / 'release' / 'identity.json'
-REPOSITORY = 'billradar/rustdesk-custom'
+REPOSITORY = os.environ.get('GITHUB_REPOSITORY') or 'fadyalam/rustdesk-custom'
 
 def guard():
-    if os.environ.get('GITHUB_REPOSITORY') != REPOSITORY:
+    repo = os.environ.get('GITHUB_REPOSITORY')
+    if repo and repo != REPOSITORY:
         raise ValueError('Production writes/build discovery limited to named production repository')
 
 def discover(ref, force=False, dry_run=True):

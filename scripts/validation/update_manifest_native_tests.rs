@@ -1,6 +1,6 @@
 use rustdesk_update_manifest::{verify, verify_release_proof, validate_release_statement, Expected, Manifest, linux_package_format};
 use serde_json::{Value, json};
-fn expected()->Expected<'static>{Expected{repository:"billradar/rustdesk-custom",repository_id:"1399548376",owner_id:"56966687",tag:"v1.5.3-custom.v3.1"}}
+fn expected()->Expected<'static>{Expected{repository:"fadyalam/rustdesk-custom",repository_id:"1493258440",owner_id:"86236744",tag:"v1.5.3-custom.v3.1"}}
 fn fixture(name:&str)->Vec<u8>{std::fs::read(std::path::Path::new(&std::env::var("UPDATE_FIXTURES").unwrap()).join(name)).unwrap()}
 fn value()->Value{serde_json::from_slice(&fixture("schema-v2-unsigned.json")).unwrap()}
 fn parse(v:&Value)->Result<Manifest,String>{Manifest::parse(&serde_json::to_vec(v).unwrap(),expected())}

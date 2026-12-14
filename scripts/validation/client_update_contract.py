@@ -143,7 +143,7 @@ class ClientUpdateTests(unittest.TestCase):
         module = patch_file("v2", "src/custom_update/mod.rs")
         widget = patch_file("v2", "flutter/lib/common/widgets/custom_update.dart")
         self.assertIn("https://api.github.com/repos/{}/releases/latest", module)
-        self.assertNotIn("billradar/rustdesk-custom", module)
+        self.assertNotIn("fadyalam/rustdesk-custom", module)
         self.assertIn("b.repository", module)
         self.assertNotIn("releases/tags/nightly", module)
         self.assertNotIn("参加内测", widget)

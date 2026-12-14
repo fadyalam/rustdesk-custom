@@ -46,7 +46,7 @@ class ProfileContract(unittest.TestCase):
         from scripts.source.update_identity import write_identity, ABOUT_PATH
         data = dict(channel='stable',version='1.5.3',upstream_tag='1.5.3',upstream_ref='1.5.3',
                     upstream_sha='95cca3f661f635b3cc85c04935fe8d96d8f432ef')
-        with patch.dict(os.environ,GITHUB_SHA='b'*40,GITHUB_RUN_ID='42',GITHUB_REPOSITORY_ID='1399548376',GITHUB_REPOSITORY_OWNER_ID='56966687',INCLUDE_WAYLAND='false',ANDROID_PRODUCTION_SIGNING_ENABLED='false'):
+        with patch.dict(os.environ,GITHUB_SHA='b'*40,GITHUB_RUN_ID='42',GITHUB_REPOSITORY_ID='1493258440',GITHUB_REPOSITORY_OWNER_ID='86236744',INCLUDE_WAYLAND='false',ANDROID_PRODUCTION_SIGNING_ENABLED='false'):
             lock = stable_lock.plan(data,'v3')
             with patch.object(channel,'api',side_effect=AssertionError('dry-run must not inspect or write Releases')):
                 result = channel.release_preflight(dict(lock),dry_run=True)
@@ -57,17 +57,17 @@ class ProfileContract(unittest.TestCase):
                 tree=Path(td);(tree/'src/custom_update').mkdir(parents=True)
                 (tree/'src/custom_update/build.json').write_text('{}')
                 (tree/ABOUT_PATH).parent.mkdir(parents=True);(tree/ABOUT_PATH).write_text('')
-                identity=write_identity(tree,repository='billradar/rustdesk-custom',version='1.5.3',
+                identity=write_identity(tree,repository='fadyalam/rustdesk-custom',version='1.5.3',
                                         sha=data['upstream_sha'],variant='standard',run='42',channel='stable',revision=revision)
-                self.assertEqual(identity['repository_id'],'1399548376')
-                self.assertEqual(identity['repository_owner_id'],'56966687')
+                self.assertEqual(identity['repository_id'],'1493258440')
+                self.assertEqual(identity['repository_owner_id'],'86236744')
                 with patch.dict(os.environ,GITHUB_REPOSITORY_ID=''):
                     with self.assertRaisesRegex(ValueError,'numeric GitHub'):
-                        write_identity(tree,repository='billradar/rustdesk-custom',version='1.5.3',sha=data['upstream_sha'],variant='standard',run='42',channel='stable',revision=revision)
+                        write_identity(tree,repository='fadyalam/rustdesk-custom',version='1.5.3',sha=data['upstream_sha'],variant='standard',run='42',channel='stable',revision=revision)
                 self.assertEqual(identity['revision'],revision)
                 self.assertEqual(identity['patchset_version'],revision)
                 with self.assertRaises(ValueError):
-                    write_identity(tree,repository='billradar/rustdesk-custom',version='1.5.3',
+                    write_identity(tree,repository='fadyalam/rustdesk-custom',version='1.5.3',
                                    sha=data['upstream_sha'],variant='standard',run='42',channel='stable',revision='v2.8')
 
     def test_formal_admission_evidence_is_exact_and_does_not_claim_full_builds(self):

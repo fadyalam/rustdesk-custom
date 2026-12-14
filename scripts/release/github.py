@@ -59,7 +59,7 @@ def validate(folder):
                           'variant':info['variant'],'release_eligible':False}:
                 raise ValueError('Formal Windows source evidence mismatch')
     if os.environ.get('BUILD_CONFIGURATION') == 'PRODUCTION':
-        expected_repository = os.environ.get('GITHUB_REPOSITORY', 'billradar/rustdesk-custom')
+        expected_repository = os.environ.get('GITHUB_REPOSITORY', 'fadyalam/rustdesk-custom')
         if info.get('custom_repository') != expected_repository or info.get('architecture') != arch:
             raise ValueError('Production repository/architecture provenance missing')
         from scripts.signing.production_config import payload

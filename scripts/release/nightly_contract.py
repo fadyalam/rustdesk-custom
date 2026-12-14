@@ -553,7 +553,7 @@ class NightlyTests(unittest.TestCase):
         self.assertEqual(w['on']['workflow_dispatch']['inputs']['release_mode']['default'],'draft')
         self.assertEqual(w['on']['workflow_dispatch']['inputs']['release_mode']['options'],['dry-run','draft'])
         self.assertIn("github.ref == 'refs/heads/main'",w['jobs']['resolve']['if'])
-        self.assertNotIn('billradar/rustdesk-custom',w['jobs']['resolve']['if'])
+        self.assertNotIn('fadyalam/rustdesk-custom',w['jobs']['resolve']['if'])
         self.assertTrue(w['run-name'].startswith('Nightly ${{ inputs.display_label'))
         self.assertIn("format('latest / {0}', github.sha)", w['run-name'])
         self.assertEqual(set(w['on']['workflow_dispatch']['inputs']), {
@@ -709,7 +709,7 @@ class NightlyDraftTests(unittest.TestCase):
         signature=patch.object(a,'verify_signature');signature.start();self.addCleanup(signature.stop)
         attach=patch.object(a,'attach',side_effect=lambda directory,channel:a.verify_local(directory,channel,Path(directory).parent/'build-proof'/a.BUNDLE))
         attach.start();self.addCleanup(attach.stop)
-        self.repo='billradar/rustdesk-custom'
+        self.repo='fadyalam/rustdesk-custom'
         self.env={'GITHUB_REPOSITORY':self.repo,'GITHUB_REF':'refs/heads/main',
                   'GITHUB_EVENT_NAME':'workflow_dispatch','GITHUB_WORKFLOW_REF':self.repo+'/.github/workflows/nightly.yml@refs/heads/main',
                   'RELEASE_MODE':'draft','GITHUB_SHA':'a'*40,'GITHUB_RUN_ID':'9',

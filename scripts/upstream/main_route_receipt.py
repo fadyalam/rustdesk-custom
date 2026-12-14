@@ -14,12 +14,12 @@ def require(ok, message):
 
 
 def route_context(env):
-    require(env.get('GITHUB_REPOSITORY') == 'billradar/rustdesk-custom',
+    require(env.get('GITHUB_REPOSITORY') == 'fadyalam/rustdesk-custom',
             'unexpected custom repository')
     ref = env.get('GITHUB_REF', '')
     require(ref.startswith('refs/heads/') and
             env.get('GITHUB_WORKFLOW_REF') ==
-            'billradar/rustdesk-custom/.github/workflows/upstream-main-compatibility.yml@' + ref,
+            'fadyalam/rustdesk-custom/.github/workflows/upstream-main-compatibility.yml@' + ref,
             'unexpected workflow identity')
     require(env.get('GITHUB_EVENT_NAME') in ('schedule', 'workflow_dispatch'),
             'unexpected workflow event')

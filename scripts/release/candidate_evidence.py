@@ -13,7 +13,7 @@ from scripts.release.qualification import plan, gh_json
 
 ROOT = Path(__file__).resolve().parents[2]
 RECORD = ROOT/'metadata/build/v4-qualification-evidence.json'
-REPO = 'billradar/rustdesk-custom'
+REPO = 'fadyalam/rustdesk-custom'
 SOURCE = '51f94394ce61e1f3d26229565c326b2862cbdd1f'
 SOURCE_HEAD = '54ed4f1239325f1a7fe4b3ffb56e63bd9e25883d'
 TARGETS = frozenset(

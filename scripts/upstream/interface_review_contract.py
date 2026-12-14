@@ -49,7 +49,7 @@ class ReviewContract(unittest.TestCase):
             if path.startswith('git/commits/') and method=='GET':return {'tree':{'sha':'d'*40}}
             if path in ['git/trees','git/commits']:return {'sha':'e'*40}
             if path=='git/refs':created=True;return {}
-            if path=='pulls':return {'html_url':'https://github.com/billradar/rustdesk-custom/pull/1'}
+            if path=='pulls':return {'html_url':'https://github.com/fadyalam/rustdesk-custom/pull/1'}
             raise AssertionError(path)
         with patch.dict(os.environ,self.env),patch.object(review,'request',side_effect=api):
             review.publish(self.packet)

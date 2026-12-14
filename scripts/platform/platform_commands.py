@@ -19,6 +19,16 @@ for name in selected:
  if platform=='macos':
   # Official GNU sed spelling cannot be used with BSD sed on hosted macOS.
   script=script.replace('sed -i -e','sed -i \'\' -e')
+  if arch=='x86_64' and name=='Install build runtime':
+   script="""
+brew install --force create-dmg || true
+mkdir -p "$HOME/.local/llvm"
+curl -fL "https://github.com/llvm/llvm-project/releases/download/llvmorg-19.1.7/LLVM-19.1.7-macOS-X64.tar.xz" -o /tmp/llvm.tar.xz
+tar -xJf /tmp/llvm.tar.xz -C "$HOME/.local/llvm" --strip-components=1
+rm -f /tmp/llvm.tar.xz
+echo "LIBCLANG_PATH=$HOME/.local/llvm/lib" >> "$GITHUB_ENV"
+echo "$HOME/.local/llvm/bin" >> "$GITHUB_PATH"
+"""
  if platform=='android' and phase=='package':
   # Retry only the APK build, keeping the reviewed recipe's source setup and package moves once.
   bash_wrapper = """

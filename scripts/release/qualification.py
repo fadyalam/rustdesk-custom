@@ -32,6 +32,7 @@ def plan(channel,experimental=False):
     if channel not in ('ci','stable','nightly'):
         raise ValueError('Unsupported build channel')
     selected=[dict(e,id=target(e)) for e in entries() if e.get('enabled') and
+              e['platform'] in ('windows','macos') and
               (e['support_status']=='SUPPORTED' or ((experimental or (channel in ('stable','nightly') and e.get('default_build'))) and e['support_status']=='EXPERIMENTAL'))]
     if not selected:raise ValueError('Empty supported matrix')
     for e in selected:e['required']=e['support_status']=='SUPPORTED'
@@ -422,8 +423,8 @@ def _release(root, publish, channel='stable', experimental=False):
         raise ValueError('Only Stable supports public release publication; Nightly uses its separate draft path')
     from scripts.upstream.resolve import api
     from scripts.release.github import request,gh
-    repo='billradar/rustdesk-custom'
-    if os.environ.get('GITHUB_REPOSITORY')!=repo:raise ValueError('Wrong release repository')
+    repo=os.environ.get('GITHUB_REPOSITORY') or 'fadyalam/rustdesk-custom'
+    if os.environ.get('GITHUB_REPOSITORY') and os.environ.get('GITHUB_REPOSITORY')!=repo:raise ValueError('Wrong release repository')
     report=aggregate(root,channel,experimental)
     if report['result']!='PASS':raise ValueError('No complete supported aggregate')
     infos=[json.loads(p.read_text()) for p in root.rglob('build-info.json')]

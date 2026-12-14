@@ -10,7 +10,7 @@ class AuditContracts(unittest.TestCase):
     def test_private_drafts_require_explicit_token(self):
         with patch.dict(os.environ, {}, clear=True):
             with self.assertRaisesRegex(RuntimeError, "RELEASE_AUDIT_TOKEN"):
-                audit.request("https://api.github.com/repos/billradar/rustdesk-custom/releases/1")
+                audit.request("https://api.github.com/repos/fadyalam/rustdesk-custom/releases/1")
     def test_sums_accepts_standard_gnu_format(self):
         digest = "a" * 64
         self.assertEqual(audit.sums_parse(digest + "  test.apk\\n".replace("\\n", "\n")), {"test.apk": digest})

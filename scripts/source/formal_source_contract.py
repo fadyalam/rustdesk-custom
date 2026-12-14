@@ -12,7 +12,7 @@ from scripts.source import prepared_source
 
 ROOT=Path(__file__).resolve().parents[2]
 SHA=recipe_admission.BASE
-ENV=dict(GITHUB_ACTIONS='true',GITHUB_REPOSITORY='billradar/rustdesk-custom',
+ENV=dict(GITHUB_ACTIONS='true',GITHUB_REPOSITORY='fadyalam/rustdesk-custom',
          GITHUB_EVENT_NAME='pull_request',BUILD_CHANNEL='ci',BUILD_CONFIGURATION='TEST ONLY',
          PATCHSET='v4',UPSTREAM_EXPECTED_SHA=SHA,CLIENT_RELEASE_IDENTITY='false',
          CLIENT_PATCH_REVISION='',BUILD_FLAVOR='',GITHUB_SHA='b'*40,GITHUB_RUN_ID='123')

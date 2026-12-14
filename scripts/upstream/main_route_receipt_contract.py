@@ -8,9 +8,9 @@ from scripts.upstream import main_route_receipt as route
 
 class ReceiptTests(unittest.TestCase):
     def setUp(self):
-        self.env = dict(GITHUB_REPOSITORY='billradar/rustdesk-custom',
+        self.env = dict(GITHUB_REPOSITORY='fadyalam/rustdesk-custom',
                         GITHUB_REF='refs/heads/main',
-                        GITHUB_WORKFLOW_REF='billradar/rustdesk-custom/.github/workflows/upstream-main-compatibility.yml@refs/heads/main',
+                        GITHUB_WORKFLOW_REF='fadyalam/rustdesk-custom/.github/workflows/upstream-main-compatibility.yml@refs/heads/main',
                         GITHUB_EVENT_NAME='schedule', COMPATIBILITY_RESULT='success',
                         UPSTREAM_SHA='a'*40, GITHUB_SHA='b'*40, UPSTREAM_BRANCH='master',
                         GITHUB_RUN_ID='123', GITHUB_RUN_ATTEMPT='2', BUILD_SIGNATURE='c'*64,
@@ -79,7 +79,7 @@ class ReceiptTests(unittest.TestCase):
             self.assertEqual(route.build_plan(self.plan_env())['reason'], 'BUILD_POLICY_REVIEW_REQUIRED')
         ref = 'refs/heads/development'
         result = route.build_plan(self.plan_env(GITHUB_REF=ref, GITHUB_WORKFLOW_REF=
-            'billradar/rustdesk-custom/.github/workflows/upstream-main-compatibility.yml@' + ref))
+            'fadyalam/rustdesk-custom/.github/workflows/upstream-main-compatibility.yml@' + ref))
         self.assertEqual(result['reason'], 'NON_MAIN_DIAGNOSTIC_ONLY')
         self.assertNotIn('build_plan', result)
 

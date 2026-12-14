@@ -14,9 +14,9 @@ MANIFEST = 'update-manifest.json'
 BUNDLE = 'release-attestation.json'
 SCHEMA = 'rustdesk-release-manifest-v2'
 PREDICATE = 'https://slsa.dev/provenance/v1'
-REPOSITORY = 'billradar/rustdesk-custom'
-REPOSITORY_ID = '1399548376'
-OWNER_ID = '56966687'
+REPOSITORY = 'fadyalam/rustdesk-custom'
+REPOSITORY_ID = '1493258440'
+OWNER_ID = '86236744'
 LIMIT = 1024 * 1024
 
 
@@ -182,7 +182,8 @@ def write(directory, channel, entries, info, report):
     actual = {p.name: (p.stat().st_size, sha(p)) for p in directory.iterdir() if p.is_file()}
     if actual != expected:
         raise ValueError('Release manifest does not exactly cover staged packages')
-    (directory / MANIFEST).write_text(json.dumps(value, sort_keys=True, indent=2)+'\n')
+    (directory / MANIFEST).write_text(json.dumps(value, sort_keys=True, indent=2)+'
+')
     return value
 
 

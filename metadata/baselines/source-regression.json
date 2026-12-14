@@ -1,5 +1,5 @@
 {
-  "repository": "billradar/rustdesk-custom",
+  "repository": "fadyalam/rustdesk-custom",
   "branch": "main",
   "commit_sha": "219b688f8dfeb48015b0b3ac254cce62be6d04c7",
   "workflow_path": ".github/workflows/release-check.yml",
