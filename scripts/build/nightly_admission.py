@@ -92,7 +92,7 @@ def mac_identity(profile):
     expected.update(signature=review.PLATFORMS['macos'][0],bridge_signature=review.COMMON,
                     patch_sha256=arm.LOCKED_HELPER_SHA256,source_workflow_sha256=MAC_WORKFLOW_SHA256,
                     platform='macos',architecture='aarch64',macos_flutter344=True)
-    require(all(profile.get(k)==v for k,v in expected.items()),'Mac ARM64 dedicated recipe drift')
+    require(all(profile.get(k)==v for k,v in expected.items() if k!='upstream_runner') and profile.get('upstream_runner') in ('macos-15','macos-26'),'Mac ARM64 dedicated recipe drift')
 
 
 def validate_manifest(manifest, info):
