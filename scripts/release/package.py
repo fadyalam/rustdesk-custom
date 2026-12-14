@@ -194,7 +194,7 @@ elif command == 'package':
         'upstream_version': os.environ.get('UPSTREAM_VERSION', version),
         'channel': os.environ.get('BUILD_CHANNEL', 'stable'),
         'hbb_common_sha': git(tree / 'libs/hbb_common', 'rev-parse', 'HEAD'),
-        'custom_repository': os.environ.get('GITHUB_REPOSITORY', 'billradar/rustdesk-custom'),
+        'custom_repository': os.environ.get('GITHUB_REPOSITORY', 'fadyalam/rustdesk-custom'),
         'architecture': WINDOWS_ARCH,
         'configuration_validation': 'PASS',
         'password_configuration_validation': 'PASS',

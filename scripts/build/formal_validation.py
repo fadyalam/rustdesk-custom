@@ -69,7 +69,7 @@ def context(sha):
     from scripts.ci.native_scope import active_context
     cif = active_context()
     require(os.environ.get('GITHUB_ACTIONS')=='true' and
-            os.environ.get('GITHUB_REPOSITORY')=='billradar/rustdesk-custom' and
+            os.environ.get('GITHUB_REPOSITORY')=='fadyalam/rustdesk-custom' and
             (os.environ.get('GITHUB_EVENT_NAME') in ('pull_request','workflow_dispatch') or cif) and
             os.environ.get('BUILD_CHANNEL')=='ci' and
             (os.environ.get('BUILD_CONFIGURATION')=='TEST ONLY' or

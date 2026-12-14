@@ -84,7 +84,7 @@ def validate_record(record):
                     ('production_configuration', 'production_signing', 'runtime_ui', 'real_remote_session')),
             'fixture evidence cannot confer production authority')
     evidence = record['evidence']
-    require(evidence['repository'] == 'billradar/rustdesk-custom'
+    require(evidence['repository'] == 'fadyalam/rustdesk-custom'
             and evidence['custom_head_sha'] == HEAD and evidence['pull_request'] == 291
             and evidence['run_id'] == 48357028053 and evidence['run_attempt'] == 2
             and evidence['workflow'] == '.github/workflows/build-validation.yml'

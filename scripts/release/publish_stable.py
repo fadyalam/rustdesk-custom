@@ -17,10 +17,10 @@ WORKFLOW = 'publish-stable.yml'
 
 def context():
     expected = dict(GITHUB_REPOSITORY=REPOSITORY, GITHUB_REF='refs/heads/main',
-                    GITHUB_EVENT_NAME='workflow_dispatch',GITHUB_ACTOR='billradar',GITHUB_ACTOR_ID=attestation.OWNER_ID,
+                    GITHUB_EVENT_NAME='workflow_dispatch',GITHUB_ACTOR='fadyalam',GITHUB_ACTOR_ID=attestation.OWNER_ID,
                     GITHUB_WORKFLOW_REF=f'{REPOSITORY}/.github/workflows/{WORKFLOW}@refs/heads/main')
     if (any(os.environ.get(k) != v for k, v in expected.items())
-            or os.environ.get('GITHUB_TRIGGERING_ACTOR','billradar')!='billradar'):
+            or os.environ.get('GITHUB_TRIGGERING_ACTOR','fadyalam')!='fadyalam'):
         raise ValueError('Stable publication requires the owner-manually dispatched main publisher workflow')
 
 

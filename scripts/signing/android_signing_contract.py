@@ -27,8 +27,8 @@ class StableAndroidSigningContractTests(unittest.TestCase):
         module=ast.parse(self.script)
         nodes=[n for n in module.body if isinstance(n,ast.FunctionDef) and n.name in ['fail','validate_signing_context']]
         namespace={'re': re};exec(compile(ast.Module(body=nodes,type_ignores=[]),'context-test','exec'),namespace)
-        env={'GITHUB_REPOSITORY':'billradar/rustdesk-custom','GITHUB_REF':'refs/heads/main',
-             'GITHUB_EVENT_NAME':'workflow_dispatch','GITHUB_WORKFLOW_REF':'billradar/rustdesk-custom/.github/workflows/nightly.yml@refs/heads/main'}
+        env={'GITHUB_REPOSITORY':'fadyalam/rustdesk-custom','GITHUB_REF':'refs/heads/main',
+             'GITHUB_EVENT_NAME':'workflow_dispatch','GITHUB_WORKFLOW_REF':'fadyalam/rustdesk-custom/.github/workflows/nightly.yml@refs/heads/main'}
         namespace['validate_signing_context']('nightly',env)
         clone='example/rustdesk-custom'
         clone_env={'GITHUB_REPOSITORY':clone,'GITHUB_REF':'refs/heads/main',

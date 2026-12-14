@@ -13,7 +13,7 @@ from scripts.release import publish_stable as p
 
 ROOT=Path(__file__).resolve().parents[2]
 TAG='v1.5.3-custom.v3.3'
-ENV=dict(GITHUB_REPOSITORY=p.REPOSITORY,GITHUB_REF='refs/heads/main',GITHUB_EVENT_NAME='workflow_dispatch',GITHUB_ACTOR='billradar',GITHUB_ACTOR_ID=p.attestation.OWNER_ID,
+ENV=dict(GITHUB_REPOSITORY=p.REPOSITORY,GITHUB_REF='refs/heads/main',GITHUB_EVENT_NAME='workflow_dispatch',GITHUB_ACTOR='fadyalam',GITHUB_ACTOR_ID=p.attestation.OWNER_ID,
          GITHUB_WORKFLOW_REF=p.REPOSITORY+'/.github/workflows/publish-stable.yml@refs/heads/main')
 
 

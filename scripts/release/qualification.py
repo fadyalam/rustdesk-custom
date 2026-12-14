@@ -423,7 +423,7 @@ def _release(root, publish, channel='stable', experimental=False):
         raise ValueError('Only Stable supports public release publication; Nightly uses its separate draft path')
     from scripts.upstream.resolve import api
     from scripts.release.github import request,gh
-    repo=os.environ.get('GITHUB_REPOSITORY') or 'billradar/rustdesk-custom'
+    repo=os.environ.get('GITHUB_REPOSITORY') or 'fadyalam/rustdesk-custom'
     if os.environ.get('GITHUB_REPOSITORY') and os.environ.get('GITHUB_REPOSITORY')!=repo:raise ValueError('Wrong release repository')
     report=aggregate(root,channel,experimental)
     if report['result']!='PASS':raise ValueError('No complete supported aggregate')

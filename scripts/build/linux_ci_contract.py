@@ -31,7 +31,7 @@ class LinuxCoreContracts(unittest.TestCase):
                 'GITHUB_ACTIONS': 'true',
                 'GITHUB_EVENT_NAME': 'pull_request',
                 'GITHUB_RUN_ID': '123',
-                'GITHUB_REPOSITORY': 'billradar/rustdesk-custom',
+                'GITHUB_REPOSITORY': 'fadyalam/rustdesk-custom',
                 'GITHUB_WORKFLOW_REF': '',
                 'FORMAL_VALIDATION': 'false',
             })
@@ -60,8 +60,8 @@ class LinuxCoreContracts(unittest.TestCase):
     def test_inherited_formal_context_does_not_authorize_legacy_push(self):
         with patch.dict(os.environ, {
             'FORMAL_VALIDATION': 'true',
-            'GITHUB_REPOSITORY': 'billradar/rustdesk-custom',
-            'GITHUB_WORKFLOW_REF': 'billradar/rustdesk-custom/.github/workflows/ci.yml@refs/heads/main',
+            'GITHUB_REPOSITORY': 'fadyalam/rustdesk-custom',
+            'GITHUB_WORKFLOW_REF': 'fadyalam/rustdesk-custom/.github/workflows/ci.yml@refs/heads/main',
             'GITHUB_EVENT_NAME': 'push',
         }):
             for mode in ('CI_TEST', 'CI_PACKAGE_TEST'):
@@ -75,7 +75,7 @@ class LinuxCoreContracts(unittest.TestCase):
             context = dict(BUILD_CONFIGURATION='CI_PACKAGE_TEST',
                            PLATFORM='linux', FORMAL_VALIDATION='true',
                            GITHUB_EVENT_NAME=event,
-                           GITHUB_WORKFLOW_REF='billradar/rustdesk-custom/.github/workflows/ci.yml@refs/heads/main',
+                           GITHUB_WORKFLOW_REF='fadyalam/rustdesk-custom/.github/workflows/ci.yml@refs/heads/main',
                            UPSTREAM_EXPECTED_SHA='c8fcee54fa301850cbe22190e0c2dc38ba4f67bf')
             with self.subTest(event=event):
                 result = self.invoke(**context)
@@ -83,8 +83,8 @@ class LinuxCoreContracts(unittest.TestCase):
                 # Entry is permitted; an arbitrary source still fails closed.
                 self.assertIn('CI source must be the isolated staging tree', result.stdout)
                 for invalid in ({'FORMAL_VALIDATION': 'false'},
-                                {'GITHUB_WORKFLOW_REF': 'billradar/rustdesk-custom/.github/workflows/ci.yml@refs/heads/development'},
-                                {'GITHUB_WORKFLOW_REF': 'billradar/rustdesk-custom/.github/workflows/tag.yml@refs/heads/main'}):
+                                {'GITHUB_WORKFLOW_REF': 'fadyalam/rustdesk-custom/.github/workflows/ci.yml@refs/heads/development'},
+                                {'GITHUB_WORKFLOW_REF': 'fadyalam/rustdesk-custom/.github/workflows/tag.yml@refs/heads/main'}):
                     denied = self.invoke(**dict(context, **invalid))
                     self.assertNotEqual(denied.returncode, 0)
                     self.assertIn('CI Linux probe context forbidden', denied.stdout)

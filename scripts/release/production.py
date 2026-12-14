@@ -17,7 +17,7 @@ from scripts.signing.production_config import payload, scan_bytes
 
 ROOT = Path(__file__).resolve().parents[2]
 RELEASE_IDENTITY = ROOT / 'metadata' / 'release' / 'identity.json'
-REPOSITORY = os.environ.get('GITHUB_REPOSITORY') or 'billradar/rustdesk-custom'
+REPOSITORY = os.environ.get('GITHUB_REPOSITORY') or 'fadyalam/rustdesk-custom'
 
 def guard():
     repo = os.environ.get('GITHUB_REPOSITORY')

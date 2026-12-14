@@ -18,9 +18,9 @@ class SourceIntegrationContract(unittest.TestCase):
             tree=Path(tmp)
             for name in ('src/custom_update/build.json',update_identity.ABOUT_PATH):
                 p=tree/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text('{}')
-            args=dict(repository='billradar/rustdesk-custom',version='1.5.3',sha=SHA,
+            args=dict(repository='fadyalam/rustdesk-custom',version='1.5.3',sha=SHA,
                       variant='standard',run='123',channel='ci')
-            with patch.dict(os.environ,GITHUB_REPOSITORY_ID='1399548376',GITHUB_REPOSITORY_OWNER_ID='56966687'):
+            with patch.dict(os.environ,GITHUB_REPOSITORY_ID='1493258440',GITHUB_REPOSITORY_OWNER_ID='86236744'):
                 data=update_identity.write_identity(tree,**args)
                 self.assertEqual(data['patchset_version'],'v4.'+str(patchsets.metadata('v4')['revision']))
                 update_identity.verify_about_identity(tree)

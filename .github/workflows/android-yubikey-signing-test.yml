@@ -27,9 +27,9 @@ jobs:
   resolve:
     name: "1 - Resolve official stable source"
     if: >-
-      github.repository == 'billradar/rustdesk-custom' &&
+      github.repository == 'fadyalam/rustdesk-custom' &&
       github.ref == 'refs/heads/main' &&
-      github.workflow_ref == 'billradar/rustdesk-custom/.github/workflows/android-yubikey-signing-test.yml@refs/heads/main' &&
+      github.workflow_ref == 'fadyalam/rustdesk-custom/.github/workflows/android-yubikey-signing-test.yml@refs/heads/main' &&
       github.event_name == 'workflow_dispatch' &&
       inputs.authorize_yubikey_test == true
     runs-on: ubuntu-22.04
@@ -113,9 +113,9 @@ jobs:
     needs: [resolve, compatibility, prepare, build]
     if: >-
       needs.build.result == 'success' &&
-      github.repository == 'billradar/rustdesk-custom' &&
+      github.repository == 'fadyalam/rustdesk-custom' &&
       github.ref == 'refs/heads/main' &&
-      github.workflow_ref == 'billradar/rustdesk-custom/.github/workflows/android-yubikey-signing-test.yml@refs/heads/main' &&
+      github.workflow_ref == 'fadyalam/rustdesk-custom/.github/workflows/android-yubikey-signing-test.yml@refs/heads/main' &&
       github.event_name == 'workflow_dispatch' &&
       inputs.authorize_yubikey_test == true
     runs-on:

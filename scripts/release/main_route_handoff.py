@@ -12,7 +12,7 @@ import subprocess
 from scripts.release.artifacts import api
 from scripts.upstream import main_route_receipt, patchsets
 
-REPO = 'billradar/rustdesk-custom'
+REPO = 'fadyalam/rustdesk-custom'
 ROUTE = '.github/workflows/upstream-main-compatibility.yml'
 NIGHTLY = '.github/workflows/nightly.yml'
 PLAN_KEYS = frozenset(('schema', 'upstream_repository', 'upstream_branch',

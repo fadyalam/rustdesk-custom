@@ -68,7 +68,7 @@ def render_notes(data, *, nightly=False, repository=None, source_ref=None):
     if entry['kind']=='content-change':
         for item in entry['categories'].get('Compatibility',[]):
             lines += ['- Compatibility: '+item]
-    repository=repository or os.environ.get('GITHUB_REPOSITORY','billradar/rustdesk-custom')
+    repository=repository or os.environ.get('GITHUB_REPOSITORY','fadyalam/rustdesk-custom')
     source_ref=source_ref or os.environ.get('GITHUB_SHA','')
     if re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+',repository) and re.fullmatch(r'[0-9a-f]{40}',source_ref):
         lines += ['',f'[Full patch history](https://github.com/{repository}/blob/{source_ref}/patchsets/{patchset}/CHANGELOG.md)']
