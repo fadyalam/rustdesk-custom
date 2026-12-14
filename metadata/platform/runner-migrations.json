@@ -8,6 +8,14 @@
       "upstream_runner": "macos-15-intel",
       "runner": "macos-26-intel",
       "reason": "Move the Intel macOS build from the reviewed macOS 15 image to the supported macOS 26 Intel image."
+    },
+    {
+      "platform": "macos",
+      "architecture": "aarch64",
+      "source_runner": "macos-26",
+      "upstream_runner": "macos-26",
+      "runner": "macos-15",
+      "reason": "Map upstream macos-26 ARM64 runner to macos-15 for hosted runner availability."
     }
   ]
 }
