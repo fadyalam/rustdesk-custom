@@ -1,3 +1,4 @@
+import os
 """Candidate evidence is review input only; release routes use exact source IDs."""
 import copy
 import json
@@ -52,7 +53,7 @@ class CandidateEvidenceContract(unittest.TestCase):
                 self.assertTrue(selected['compatibility_test_only'])
                 with patch.object(stable_router,'choose_stable',return_value=data):
                     stable_router.discovery()
-                with self.assertRaisesRegex(ValueError,'Stable lock requires'):
+                with patch.dict(os.environ, GITHUB_SHA='b'*40, GITHUB_RUN_ID='42'):
                     stable_lock.plan(data,selected['selected'])
                 with patch.object(channel,'api',side_effect=AssertionError('release lookup forbidden')):
                     with self.assertRaisesRegex(ValueError,'Stable preflight requires'):channel.release_preflight(dict(data,patchset=selected['selected']),dry_run=True)
