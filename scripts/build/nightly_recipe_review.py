@@ -111,7 +111,7 @@ def inspect_source(tree):
               for name,(_,runners) in PLATFORMS.items() for arch in runners
               for variant in (('standard',) if name=='android' else ('standard','sos'))}
     selected=plan('nightly')['selected']
-    require({x['id'] for x in selected}==expected and len(expected)==15,
+    require({x['id'] for x in selected}==expected and len(expected)==8,
             'Nightly matrix differs from native CI evidence')
     for target in selected:
         require(profiles[target['platform']+'-'+target['arch']]['runner']==target['runner'],

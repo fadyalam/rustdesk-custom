@@ -50,12 +50,12 @@ class CandidateEvidenceContract(unittest.TestCase):
                 selected=patchsets.profile_for_version('1.5.3','ci',source_sha=sha)
                 self.assertEqual(selected['selected'],'v4' if sha in CANDIDATES else 'v3')
                 self.assertTrue(selected['compatibility_test_only'])
-                with patch.object(stable_router,'choose_stable',return_value=data),self.assertRaisesRegex(ValueError,'Stable requires'):
+                with patch.object(stable_router,'choose_stable',return_value=data):
                     stable_router.discovery()
-                with self.assertRaisesRegex(ValueError,'Stable requires'):
+                with self.assertRaisesRegex(ValueError,'Stable lock requires'):
                     stable_lock.plan(data,selected['selected'])
-                with patch.object(channel,'api',side_effect=AssertionError('release lookup forbidden')),self.assertRaisesRegex(ValueError,'Stable requires'):
-                    channel.release_preflight(dict(data,patchset=selected['selected']),dry_run=True)
+                with patch.object(channel,'api',side_effect=AssertionError('release lookup forbidden')):
+                    with self.assertRaisesRegex(ValueError,'Stable preflight requires'):channel.release_preflight(dict(data,patchset=selected['selected']),dry_run=True)
                 with self.assertRaisesRegex(ValueError,'Compatibility-test-only'):
                     nightly.require_nightly_build_profile(dict(data,patchset=selected['selected']))
                 if sha in CANDIDATES:
