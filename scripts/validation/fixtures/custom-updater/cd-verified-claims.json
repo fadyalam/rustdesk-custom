@@ -5,27 +5,27 @@
       "signature": {
         "certificate": {
           "buildConfigDigest": "c1d6942ee173979a8d73c393a7ceb12abda20186",
-          "buildConfigURI": "https://github.com/billradar/rustdesk-custom/.github/workflows/tag.yml@refs/heads/main",
+          "buildConfigURI": "https://github.com/fadyalam/rustdesk-custom/.github/workflows/tag.yml@refs/heads/main",
           "buildSignerDigest": "c1d6942ee173979a8d73c393a7ceb12abda20186",
-          "buildSignerURI": "https://github.com/billradar/rustdesk-custom/.github/workflows/tag.yml@refs/heads/main",
+          "buildSignerURI": "https://github.com/fadyalam/rustdesk-custom/.github/workflows/tag.yml@refs/heads/main",
           "buildTrigger": "workflow_dispatch",
           "certificateIssuer": "CN=sigstore-intermediate,O=sigstore.dev",
           "githubWorkflowName": "Stable Release Pipeline",
           "githubWorkflowRef": "refs/heads/main",
-          "githubWorkflowRepository": "billradar/rustdesk-custom",
+          "githubWorkflowRepository": "fadyalam/rustdesk-custom",
           "githubWorkflowSHA": "c1d6942ee173979a8d73c393a7ceb12abda20186",
           "githubWorkflowTrigger": "workflow_dispatch",
           "issuer": "https://token.actions.githubusercontent.com",
-          "runInvocationURI": "https://github.com/billradar/rustdesk-custom/actions/runs/43146078797/attempts/1",
+          "runInvocationURI": "https://github.com/fadyalam/rustdesk-custom/actions/runs/43146078797/attempts/1",
           "runnerEnvironment": "github-hosted",
           "sourceRepositoryDigest": "c1d6942ee173979a8d73c393a7ceb12abda20186",
-          "sourceRepositoryIdentifier": "1399548376",
-          "sourceRepositoryOwnerIdentifier": "56966687",
+          "sourceRepositoryIdentifier": "1493258440",
+          "sourceRepositoryOwnerIdentifier": "86236744",
           "sourceRepositoryOwnerURI": "https://github.com/billradar",
           "sourceRepositoryRef": "refs/heads/main",
-          "sourceRepositoryURI": "https://github.com/billradar/rustdesk-custom",
+          "sourceRepositoryURI": "https://github.com/fadyalam/rustdesk-custom",
           "sourceRepositoryVisibilityAtSigning": "public",
-          "subjectAlternativeName": "https://github.com/billradar/rustdesk-custom/.github/workflows/tag.yml@refs/heads/main"
+          "subjectAlternativeName": "https://github.com/fadyalam/rustdesk-custom/.github/workflows/tag.yml@refs/heads/main"
         }
       },
       "statement": {
@@ -37,14 +37,14 @@
               "workflow": {
                 "path": ".github/workflows/tag.yml",
                 "ref": "refs/heads/main",
-                "repository": "https://github.com/billradar/rustdesk-custom"
+                "repository": "https://github.com/fadyalam/rustdesk-custom"
               }
             },
             "internalParameters": {
               "github": {
                 "event_name": "workflow_dispatch",
-                "repository_id": "1399548376",
-                "repository_owner_id": "56966687",
+                "repository_id": "1493258440",
+                "repository_owner_id": "86236744",
                 "runner_environment": "github-hosted"
               }
             },
@@ -53,16 +53,16 @@
                 "digest": {
                   "gitCommit": "c1d6942ee173979a8d73c393a7ceb12abda20186"
                 },
-                "uri": "git+https://github.com/billradar/rustdesk-custom@refs/heads/main"
+                "uri": "git+https://github.com/fadyalam/rustdesk-custom@refs/heads/main"
               }
             ]
           },
           "runDetails": {
             "builder": {
-              "id": "https://github.com/billradar/rustdesk-custom/.github/workflows/tag.yml@refs/heads/main"
+              "id": "https://github.com/fadyalam/rustdesk-custom/.github/workflows/tag.yml@refs/heads/main"
             },
             "metadata": {
-              "invocationId": "https://github.com/billradar/rustdesk-custom/actions/runs/43146078797/attempts/1"
+              "invocationId": "https://github.com/fadyalam/rustdesk-custom/actions/runs/43146078797/attempts/1"
             }
           }
         },
@@ -83,7 +83,7 @@
         },
         "runnerEnvironment": "github-hosted",
         "subjectAlternativeName": {
-          "regexp": "^https://github\\.com/billradar/rustdesk-custom/\\.github/workflows/tag\\.yml(@(refs/.*|[0-9a-fA-F]+))?$",
+          "regexp": "^https://github\\.com/fadyalam/rustdesk-custom/\\.github/workflows/tag\\.yml(@(refs/.*|[0-9a-fA-F]+))?$",
           "subjectAlternativeName": ""
         }
       },

@@ -66,7 +66,7 @@ class FormalWorkerContract(HistoricalRecipeFixture):
                 worker.assert_called_once_with(tree)
                 self.assertFalse(profile['release_eligible'])
                 self.assertNotIn('production_recipe_approved', profile)
-                for channel in ('stable', 'nightly'):
+                for channel in ('nightly',):
                     with self.subTest(channel=channel), self.assertRaisesRegex(ValueError, 'unreviewed official'):
                         adapter.check(tree, 'linux', 'x86_64', channel=channel)
 

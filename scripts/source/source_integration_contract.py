@@ -27,7 +27,7 @@ class SourceIntegrationContract(unittest.TestCase):
                 with patch.dict(os.environ,GITHUB_REPOSITORY_ID=''):
                     with self.assertRaisesRegex(ValueError,'numeric GitHub'):
                         update_identity.write_identity(tree,**args)
-                with self.assertRaisesRegex(ValueError,'Stable requires'):
+                with self.assertRaisesRegex(ValueError,'Stable revision differs'):
                     update_identity.write_identity(tree,**dict(args,channel='stable',revision='v4.1'))
 
     def test_existing_source_workflow_has_shared_policy_and_no_candidate_promotion(self):

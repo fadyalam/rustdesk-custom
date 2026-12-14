@@ -45,7 +45,7 @@ class EntryContract(HistoricalRecipeFixture):
             self.assertEqual(call['uses'],'./.github/workflows/build-validation.yml')
             self.assertTrue(call['with']['include_linux'])
             self.assertNotIn('secrets',call)
-            for key in ('android-sign','aggregate','draft'):
+            for key in ('aggregate','draft'):
                 self.assertIn("inputs.formal_source_sha == ''",jobs[key]['if'])
         desktop=yaml.safe_load((ROOT/'.github/workflows/build-validation.yml').read_text())
         linux=yaml.safe_load((ROOT/'.github/workflows/build-validation-linux.yml').read_text())

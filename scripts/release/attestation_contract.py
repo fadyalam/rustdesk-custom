@@ -157,8 +157,8 @@ class AttestationTests(unittest.TestCase):
             full=dict(v,assets=assets,wayland_included=True,wayland_policy_sha256='f'*64)
             full['build_identity']=a.build_identity(full)
             a.validate(full)
-            self.assertEqual(len(assets),31)
-            self.assertEqual(sum(x['package']=='suse-rpm' for x in assets),4)
+            self.assertEqual(len(assets),16)
+            self.assertEqual(sum(x['package']=='suse-rpm' for x in assets),0)
             self.assertEqual(sum(x['flavor']=='unattended-wayland' for x in assets),4)
 
     def test_nightly_never_claims_stable_revision(self):

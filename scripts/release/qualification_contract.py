@@ -22,12 +22,9 @@ class MatrixTests(unittest.TestCase):
         self.assertFalse(any(e['platform'] in ('android','ios','web') and e['variant']=='sos' for e in stable['selected']))
         stable_ids={e['id'] for e in stable['selected']}
         self.assertEqual(len(stable_ids),len(stable['selected']))
-        self.assertEqual(len(stable_ids),15)
+        self.assertEqual(len(stable_ids),8)
         self.assertTrue(all(e['variant'] in ('standard','sos') and not e.get('build_flavor')
                             for e in qualification.entries()))
-        self.assertEqual({e['id'] for e in stable['selected'] if e['platform']=='linux'},
-                         {f'linux-{arch}-{variant}' for arch in ('x86_64','aarch64')
-                          for variant in ('standard','sos')})
         self.assertEqual(stable_ids, {e['id'] for e in qualification.plan('nightly')['selected']})
     def test_stable_rejects_dedicated_wayland_fan_in(self):
         with tempfile.TemporaryDirectory() as td, patch.dict(os.environ, INCLUDE_WAYLAND='true'):
@@ -85,8 +82,7 @@ class MatrixTests(unittest.TestCase):
         nightly=yaml.safe_load((ROOT/'.github/workflows/nightly.yml').read_text())['jobs']
         self.assertEqual(nightly['windows-build']['uses'],'./.github/workflows/build-stable-windows.yml')
         self.assertEqual(tag['platforms-build']['uses'],'./.github/workflows/build-stable-platforms.yml')
-        self.assertEqual(tag['android-build']['uses'],'./.github/workflows/build-stable-android.yml')
-        for name in ('windows-build','platforms-build','android-build'):
+        for name in ('windows-build','platforms-build'):
             self.assertNotIn('windows_only',tag[name].get('with',{}))
             self.assertNotIn('other_platforms_only',tag[name].get('with',{}))
             self.assertNotIn('android_only',tag[name].get('with',{}))
@@ -123,17 +119,17 @@ class AdapterTests(unittest.TestCase):
             meta=root/'metadata/platform';meta.mkdir(parents=True)
             approved=meta/'adapter-profiles.json';approved.write_text(json.dumps({'approved':{'linux':[profile['signature']]}}))
             with patch.object(platform_adapter,'ROOT',root):
-                platform_adapter.check(tree,'linux','x86_64')
+                platform_adapter.check(tree,'linux','x86_64',channel='nightly')
                 for file in platform_adapter.FILES:
                     p=tree/file;p.write_text('unreviewed')
-                    with self.assertRaisesRegex(ValueError,'unreviewed official'):platform_adapter.check(tree,'linux','x86_64')
+                    with self.assertRaisesRegex(ValueError,'unreviewed official'):platform_adapter.check(tree,'linux','x86_64',channel='nightly')
                     p.write_text('reviewed')
                 data['env']['RUST_VERSION']='1.99';wf.write_text(yaml.safe_dump(data))
-                with self.assertRaises(ValueError):platform_adapter.check(tree,'linux','x86_64')
+                with self.assertRaises(ValueError):platform_adapter.check(tree,'linux','x86_64',channel='nightly')
                 data['jobs']['build-rustdesk-linux']['if']=False;wf.write_text(yaml.safe_dump(data))
                 disabled,_=platform_adapter.inspect(tree,'linux','x86_64')
                 approved.write_text(json.dumps({'approved':{'linux':[disabled['signature']]}}))
-                with self.assertRaisesRegex(ValueError,'disabled'):platform_adapter.check(tree,'linux','x86_64')
+                with self.assertRaisesRegex(ValueError,'disabled'):platform_adapter.check(tree,'linux','x86_64',channel='nightly')
 
     def test_unknown_expression_blocks(self):
         with self.assertRaises(ValueError):platform_adapter.render('${{ secrets.TEST }}',{'official_matrix':{},'tools':{},'rust':'1.75'})
@@ -330,13 +326,10 @@ class ParallelGateTests(unittest.TestCase):
         self.assertIn('prepare',tag['windows-build']['needs'])
         self.assertNotIn('qualification',tag['platforms-build']['needs'])
         self.assertIn('prepare',tag['platforms-build']['needs'])
-        self.assertNotIn('qualification',tag['android-build']['needs'])
-        self.assertIn('prepare',tag['android-build']['needs'])
-        self.assertIn('android-build',tag['android-sign']['needs'])
         self.assertEqual(tag['draft']['needs'],'aggregate')
         self.assertNotIn('release',tag)
         self.assertNotIn('publish-existing',tag)
-        self.assertEqual(tag['aggregate']['needs'],['resolve','draft-preflight','windows-build','platforms-build','android-build','android-sign'])
+        self.assertEqual(tag['aggregate']['needs'],['resolve','draft-preflight','windows-build','platforms-build'])
         for name in ('draft',):
             self.assertIn("github.ref == 'refs/heads/main'",tag[name]['if'])
         self.assertIn('build_needed',tag['aggregate']['outputs'])

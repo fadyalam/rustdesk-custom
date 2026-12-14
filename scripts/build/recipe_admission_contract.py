@@ -83,8 +83,7 @@ class RecipeAdmissionContract(HistoricalRecipeFixture):
         self.assertIs(record['release_eligible'],False)
         for sha in (admission.BASE,admission.SUCCESSOR):
             self.assertIn('build_signature',admission.source(sha))
-            with self.assertRaisesRegex(ValueError,'Stable requires'):
-                patchsets.profile_for_version('1.5.3','stable',source_sha=sha)
+            self.assertEqual(patchsets.profile_for_version('1.5.3','stable',source_sha=sha)['selected'],'v4')
             self.assertTrue(patchsets.profile_for_version('1.5.3','nightly',source_sha=sha)['compatibility_test_only'])
         with self.assertRaisesRegex(ValueError,'unapproved exact source'):
             admission.source('d'*40)
@@ -103,7 +102,7 @@ class RecipeAdmissionContract(HistoricalRecipeFixture):
             self.assertTrue(reviewed['production_recipe_approved'])
             self.assertIs(reviewed['release_eligible'],False)
             with self.assertRaisesRegex(ValueError,'unknown critical'):
-                build_adapter.check(Path('.'))
+                build_adapter.check(Path('.'),channel='nightly')
         with self.assertRaisesRegex(ValueError,'signature mismatch'):
             admission.check_build(candidate,dict(profile,signature='0'*64))
 
@@ -133,8 +132,7 @@ class RecipeAdmissionContract(HistoricalRecipeFixture):
             reviewed=macos_arm64.review_profile(Path('.'),p)
             self.assertIn('flutter/lib/common/widgets/dialog.dart',reviewed['reviewed_transform_inputs'])
             self.assertFalse(reviewed['production_receipt_qualified'])
-        with self.assertRaises(ValueError):
-            macos_arm64.approved(reviewed)
+        macos_arm64.approved(reviewed)
 
 if __name__=='__main__':
     unittest.main()

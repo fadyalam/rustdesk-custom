@@ -14,7 +14,7 @@ import yaml
 class RealPatchsetRevisionContract(unittest.TestCase):
     def test_reviewed_manifest_controls_current_custom_revision(self):
         self.assertEqual(channel.next_patch_revision('1.5.3','v3'),'v3.' + str(channel.current('v3')['revision']))
-        with self.assertRaisesRegex(ValueError, 'Stable'):
+        with self.assertRaisesRegex(ValueError, 'Patchset differs'):
             channel.next_patch_revision('1.5.2','v2')
         with self.assertRaisesRegex(ValueError, 'Retired'):
             channel.next_patch_revision('1.4.9','v1')
@@ -81,12 +81,12 @@ class BuildInterfaceTests(unittest.TestCase):
     def test_unreviewed_build_definition_blocks(self):
         unknown={'signature':'0'*64}
         with patch.object(build_adapter,'inspect',return_value=(unknown,{})),self.assertRaisesRegex(ValueError,'BUILD_COMPATIBILITY=FAIL'):
-            build_adapter.check(Path('.'))
+            build_adapter.check(Path('.'),channel='nightly')
     def test_known_profile_is_accepted_without_version_inference(self):
         approved=json.loads((ROOT/'metadata/build/adapter-profiles.json').read_text())['profiles'][0]
         profile={'signature':approved['signature'],'upstream_version':'9.8.7'}
         with patch.object(build_adapter,'inspect',return_value=(profile,{})):
-            self.assertEqual(build_adapter.check(Path('.'))['upstream_version'],'9.8.7')
+            self.assertEqual(build_adapter.check(Path('.'),channel='nightly')['upstream_version'],'9.8.7')
 
 class SourceBoundaryTests(unittest.TestCase):
     def test_checksum_failure_happens_before_extraction(self):
@@ -340,7 +340,6 @@ class ChannelPolicyTests(unittest.TestCase):
 
     def test_release_preflight_workflow_permissions_and_gate(self):
         jobs=yaml.safe_load((ROOT/'.github/workflows/tag.yml').read_text())['jobs']
-        self.assertNotIn('queue', jobs['android-sign'].get('concurrency', {}))
         self.assertEqual({n for n,j in jobs.items() if j.get('permissions',{}).get('contents')=='write'},{'draft-preflight','draft'})
         self.assertNotIn('qualification',jobs)
         self.assertNotIn('stable-ci-qualification',jobs)
@@ -353,15 +352,14 @@ class ChannelPolicyTests(unittest.TestCase):
         self.assertIn('needs.aggregate.outputs.draft_needed',jobs['draft']['if'])
         self.assertEqual(jobs['windows-build']['uses'],'./.github/workflows/build-stable-windows.yml')
         self.assertEqual(jobs['platforms-build']['uses'],'./.github/workflows/build-stable-platforms.yml')
-        self.assertEqual(jobs['android-build']['uses'],'./.github/workflows/build-stable-android.yml')
-        for name in ('windows-build','platforms-build','android-build'):
+        for name in ('windows-build','platforms-build'):
             self.assertNotIn('windows_only',jobs[name].get('with',{}))
             self.assertNotIn('other_platforms_only',jobs[name].get('with',{}))
             self.assertNotIn('android_only',jobs[name].get('with',{}))
         self.assertEqual(jobs['draft']['needs'],'aggregate')
-        self.assertEqual(jobs['aggregate']['needs'],['resolve','draft-preflight','windows-build','platforms-build','android-build','android-sign'])
+        self.assertEqual(jobs['aggregate']['needs'],['resolve','draft-preflight','windows-build','platforms-build'])
         self.assertIn('--discovery-only',next(s for s in jobs['resolve']['steps'] if s.get('id')=='resolve')['run'])
-        for name in ('windows-build','platforms-build','android-build','android-sign','aggregate','draft'):
+        for name in ('windows-build','platforms-build','aggregate','draft'):
             self.assertNotIn('qualification',str(jobs[name].get('needs',[])))
 
     def test_windows_validation_receives_preflight_patch_revision(self):
@@ -378,7 +376,7 @@ class ChannelPolicyTests(unittest.TestCase):
         self.assertEqual(formal['type'], 'string')
         self.assertEqual(formal['default'], '')
         # A nonempty formal input must never enter the ordinary release graph.
-        for name in ('resolve', 'android-sign', 'aggregate', 'draft'):
+        for name in ('resolve', 'aggregate', 'draft'):
             self.assertIn("inputs.formal_source_sha == ''", tag['jobs'][name]['if'])
         self.assertEqual(tag['jobs']['formal-dry-run']['needs'], 'formal-gate')
         self.assertNotIn('secrets', tag['jobs']['formal-dry-run'])

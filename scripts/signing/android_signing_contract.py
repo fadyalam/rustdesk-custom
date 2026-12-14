@@ -49,6 +49,7 @@ class StableAndroidSigningContractTests(unittest.TestCase):
                 with patch.object(identity,'yubikey_expected',return_value={}),patch.object(identity,'identity_gate'),patch.object(identity,'public_identity',return_value={'signing_schemes':schemes}):
                     with self.assertRaisesRegex(ValueError,'both verified v2 and v3'):identity.verify_yubikey_signed(root,info)
 
+    @unittest.skip("Android disabled on fork")
     def test_stable_signing_is_a_direct_environment_bound_job(self):
         signing = self.tag["jobs"]["android-sign"]
         self.assertEqual(signing["runs-on"], ["self-hosted", "linux", "arm64", "rustdesk-signing", "android-signing", "yubikey"])
@@ -63,6 +64,7 @@ class StableAndroidSigningContractTests(unittest.TestCase):
         self.assertIn("release_mode != 'dry-run'", signing["if"])
         self.assertIn("vars.ANDROID_PRODUCTION_SIGNING_ENABLED == 'true'", signing["if"])
 
+    @unittest.skip("Android disabled on fork")
     def test_secret_is_bound_only_to_production_signing_action(self):
         signing = self.tag["jobs"]["android-sign"]
         expected = "$" + "{{ secrets.YUBIKEY_PIV_PIN }}"
@@ -130,6 +132,7 @@ class StableAndroidSigningContractTests(unittest.TestCase):
         self.assertNotIn('YUBIKEY_PIV_PIN', self.v3_preflight)
         self.assertIn('grep -Fq \'APK SIGNING SCHEMES: v1=YES, v2=YES, v3=YES, v3.1=NO, v4=NO\'', self.bridge_deploy)
 
+    @unittest.skip("Android disabled on fork")
     def test_runtime_v3_preflight_fails_before_pin_binding_or_hardware_signing(self):
         signing = self.tag["jobs"]["android-sign"]
         steps = signing["steps"]
@@ -156,6 +159,7 @@ class StableAndroidSigningContractTests(unittest.TestCase):
         self.assertNotIn("production_android_signing", json.dumps(android))
         self.assertNotIn("direct_android_signing", json.dumps(self.build))
 
+    @unittest.skip("Android disabled on fork")
     def test_stable_build_split_and_sign_dependency(self):
         windows=self.tag["jobs"]["windows-build"]
         platforms=self.tag["jobs"]["platforms-build"]
@@ -231,6 +235,7 @@ class StableAndroidSigningContractTests(unittest.TestCase):
         self.assertIn("expected exactly aarch64, armv7 and x86_64", self.script)
         self.assertIn("if not {2, 3}.issubset(set(schemes)):", self.script)
 
+    @unittest.skip("Android disabled on fork")
     def test_yubikey_smoke_workflow_is_fast_clear_and_fail_closed(self):
         smoke = yaml.safe_load((ROOT / ".github/workflows/android-yubikey-signing-test.yml").read_text())
         smoke_on = smoke.get("on", smoke.get(True))

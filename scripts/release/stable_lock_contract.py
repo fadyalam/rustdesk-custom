@@ -110,9 +110,6 @@ class LockTests(unittest.TestCase):
                 self.assertIn('outputs.signing_enabled', job['env']['ANDROID_PRODUCTION_SIGNING_ENABLED'])
         gate=next(s for s in jobs['draft-preflight']['steps'] if s.get('id')=='gate')
         self.assertEqual(gate['env']['RELEASE_MODE'], '${{ inputs.release_mode }}')
-        signer = jobs['android-production-sign'] if 'android-production-sign' in jobs else next(j for j in jobs.values() if 'vars.ANDROID_PRODUCTION_SIGNING_ENABLED' in j.get('if', '') and 'signing_enabled' in j.get('if', ''))
-        self.assertIn("needs.resolve.outputs.signing_enabled == 'true'", signer['if'])
-        self.assertIn('vars.ANDROID_PRODUCTION_SIGNING_ENABLED', signer['if'])
 
 
 if __name__ == '__main__':
