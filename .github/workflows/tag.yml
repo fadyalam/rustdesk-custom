@@ -234,102 +234,9 @@ jobs:
     secrets:
       RUSTDESK_KEY: ${{ secrets.RUSTDESK_KEY }}
       RUSTDESK_PASSWORD: ${{ secrets.RUSTDESK_PASSWORD }}
-  android-build:
-    name: '04C · Build Stable Android artifacts for signing'
-    needs:
-    - resolve
-    - prepare
-    uses: ./.github/workflows/build-stable-android.yml
-    with:
-      upstream_ref: ${{ needs.resolve.outputs.upstream_ref }}
-      upstream_sha: ${{ needs.resolve.outputs.upstream_sha }}
-      channel: stable
-      patchset: ${{ needs.resolve.outputs.patchset }}
-      upstream_version: ${{ needs.resolve.outputs.upstream_version }}
-      standard_artifact: ${{ needs.prepare.outputs.standard_artifact }}
-      sos_artifact: ${{ needs.prepare.outputs.sos_artifact }}
-    secrets:
-      RUSTDESK_KEY: ${{ secrets.RUSTDESK_KEY }}
-      RUSTDESK_PASSWORD: ${{ secrets.RUSTDESK_PASSWORD }}
-  android-sign:
-    name: '05 · Sign Stable Android production artifacts (YubiKey PIV 9C)'
-    needs: [resolve, android-build]
-    if: >-
-      inputs.formal_source_sha == '' &&
-      github.ref == 'refs/heads/main' &&
-      github.workflow_ref == format('{0}/.github/workflows/tag.yml@refs/heads/main', github.repository) &&
-      github.event_name == 'workflow_dispatch' &&
-      inputs.release_mode != 'dry-run' &&
-      vars.ANDROID_PRODUCTION_SIGNING_ENABLED == 'true' &&
-      needs.resolve.outputs.signing_enabled == 'true' &&
-      needs.android-build.result == 'success'
-    runs-on:
-      - self-hosted
-      - linux
-      - arm64
-      - rustdesk-signing
-      - android-signing
-      - yubikey
-    environment:
-      name: android-production-signing
-    concurrency:
-      group: rustdesk-android-yubikey-signing
-      cancel-in-progress: false
-    timeout-minutes: 45
-    steps:
-    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
-      with:
-        ref: ${{ github.sha }}
-        persist-credentials: false
-        sparse-checkout: |
-          metadata/signing/android-standard.json
-          scripts/signing/android_yubikey_sign.py
-          .github/actions/android-yubikey-sign/action.yml
-        sparse-checkout-cone-mode: false
-        fetch-depth: 1
-    - name: Validate public YubiKey identity metadata
-      shell: bash
-      run: |
-        set -euo pipefail
-        python3 - <<'PY'
-        import json
-        from pathlib import Path
-        info = json.loads(Path("metadata/signing/android-standard.json").read_text())["production"]
-        assert info["identity_kind"] == "new-yubikey-hardware-signing-identity"
-        assert info["certificate_sha256"] == "559c1ede0fbe3a01f29bcac9d0b34bd9691df3562c83e3019a930506fbc7b6f5"
-        assert info["piv_slot"] == "9C" and info["pkcs11_id"] == "02"
-        print("YubiKey identity metadata: PASS")
-        PY
-    - name: Read-only Android v2/v3 runtime preflight
-      shell: bash
-      run: |
-        set -euo pipefail
-        if ! CAPABILITIES=$(/usr/local/bin/rustdesk-sign --capabilities 2>&1); then
-          printf '%s\n' "$CAPABILITIES"
-          printf '%s\n' 'ANDROID SIGNING RUNTIME PREFLIGHT: FAIL (installed bridge is outdated or unavailable; deploy and verify the reviewed v3 runtime)' >&2
-          exit 1
-        fi
-        printf '%s\n' "$CAPABILITIES"
-        grep -Fxq 'APK SIGNING SCHEMES: v1=YES, v2=YES, v3=YES, v3.1=NO, v4=NO' <<< "$CAPABILITIES" || {
-          printf '%s\n' 'ANDROID SIGNING RUNTIME PREFLIGHT: FAIL (v3 capability is required)' >&2
-          exit 1
-        }
-        grep -Fxq 'PIN REQUESTED: NO' <<< "$CAPABILITIES"
-        grep -Fxq 'PRIVATE KEY OPERATION: NO' <<< "$CAPABILITIES"
-        printf '%s\n' 'ANDROID SIGNING RUNTIME PREFLIGHT: PASS'
-    - name: Production Android signing
-      uses: ./.github/actions/android-yubikey-sign
-      env:
-        YUBIKEY_PIV_PIN: ${{ secrets.YUBIKEY_PIV_PIN }}
-      with:
-        arches: aarch64,armv7,x86_64
-        channel: stable
-        upstream_sha: ${{ needs.resolve.outputs.upstream_sha }}
-        upstream_version: ${{ needs.resolve.outputs.upstream_version }}
-        patchset: ${{ needs.resolve.outputs.patchset }}
   aggregate:
     name: '06 · Aggregate and verify Stable production artifacts'
-    needs: [resolve, draft-preflight, windows-build, platforms-build, android-build, android-sign]
+    needs: [resolve, draft-preflight, windows-build, platforms-build]
     outputs:
       build_needed: ${{ needs.draft-preflight.outputs.build_needed }}
       draft_needed: ${{ needs.draft-preflight.outputs.draft_needed }}
@@ -349,9 +256,7 @@ jobs:
       always() &&
       github.event_name == 'workflow_dispatch' &&
       needs.windows-build.result == 'success' &&
-      needs.platforms-build.result == 'success' &&
-      needs.android-build.result == 'success' &&
-      (needs.android-sign.result == 'success' || inputs.release_mode == 'dry-run' || needs.resolve.outputs.signing_enabled != 'true')
+      needs.platforms-build.result == 'success'
     runs-on: ubuntu-22.04
     env:
       STABLE_LOCK_REQUIRED: 'true'
@@ -391,12 +296,6 @@ jobs:
       with:
         pattern: rustdesk-stable-${{ needs.resolve.outputs.upstream_version }}-${{ needs.resolve.outputs.upstream_sha }}-*
         path: .work/all-targets
-        merge-multiple: false
-    - uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3
-      if: inputs.release_mode == 'dry-run' || needs.resolve.outputs.signing_enabled != 'true'
-      with:
-        pattern: android-build-input-stable-${{ needs.resolve.outputs.upstream_version }}-${{ needs.resolve.outputs.upstream_sha }}-*
-        path: .work/all-targets/unsigned-android
         merge-multiple: false
     - name: Fail-closed expected target and cross-platform provenance gate
       run: python3 scripts/release/qualification.py aggregate --channel stable
@@ -469,12 +368,6 @@ jobs:
       with:
         pattern: rustdesk-stable-${{ needs.aggregate.outputs.upstream_version }}-${{ needs.aggregate.outputs.upstream_sha }}-*
         path: .work/collected
-        merge-multiple: false
-    - uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3
-      if: needs.aggregate.outputs.signing_enabled != 'true'
-      with:
-        pattern: android-build-input-stable-${{ needs.aggregate.outputs.upstream_version }}-${{ needs.aggregate.outputs.upstream_sha }}-*
-        path: .work/collected/unsigned-android
         merge-multiple: false
     - name: Package inspectors for supported aggregate
       run: |
