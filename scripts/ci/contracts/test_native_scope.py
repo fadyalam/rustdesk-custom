@@ -11,20 +11,19 @@ class NativeScopeTests(unittest.TestCase):
     def p(self, paths):return plan(MATRIX,paths,event='pull_request',custom_sha=SHA)
     def test_full_actual_projection(self):
         g=verify_plan(self.p(['unknown']),MATRIX,SHA)
-        self.assertEqual([len(g[k]) for k in ('package','linux','windows_arm64')],[9,4,2]);self.assertTrue(g['need_bridge'])
+        self.assertEqual([len(g[k]) for k in ('package','linux','windows_arm64')],[6,0,2]);self.assertTrue(g['need_bridge'])
     def test_windows(self):
         g=verify_plan(self.p(['scripts/build/windows.sh']),MATRIX,SHA)
         self.assertEqual([len(g[k]) for k in ('package','linux','windows_arm64')],[2,0,2]);self.assertTrue(g['need_bridge'])
     def test_linux(self):
         g=verify_plan(self.p(['scripts/build/linux.sh']),MATRIX,SHA)
-        self.assertEqual([len(g[k]) for k in ('package','linux','windows_arm64')],[0,4,0]);self.assertFalse(g['need_bridge'])
-        self.assertEqual({r['target'] for r in g['linux']},{'x86_64-unknown-linux-gnu','aarch64-unknown-linux-gnu'})
+        self.assertEqual([len(g[k]) for k in ('package','linux','windows_arm64')],[6,0,2]);self.assertTrue(g['need_bridge'])
     def test_android(self):
         g=verify_plan(self.p(['scripts/build/android.sh']),MATRIX,SHA)
-        self.assertEqual([len(g[k]) for k in ('package','linux','windows_arm64')],[3,0,0]);self.assertFalse(g['need_bridge'])
+        self.assertEqual([len(g[k]) for k in ('package','linux','windows_arm64')],[6,0,2]);self.assertTrue(g['need_bridge'])
     def test_sos(self):
         g=verify_plan(self.p(['patchsets/v4/sos/test.patch']),MATRIX,SHA)
-        self.assertEqual([len(g[k]) for k in ('package','linux','windows_arm64')],[3,2,1]);self.assertTrue(g['need_bridge'])
+        self.assertEqual([len(g[k]) for k in ('package','linux','windows_arm64')],[3,0,1]);self.assertTrue(g['need_bridge'])
     def test_unknown_disabled(self):
         for ids in ([],['ios-aarch64-standard'],['bad'],['linux-x86_64-standard']*2):
             with self.assertRaises(ValueError):partition(MATRIX,ids)

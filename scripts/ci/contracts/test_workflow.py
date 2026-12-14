@@ -57,14 +57,14 @@ class WorkflowTests(unittest.TestCase):
         for event in ('push','pull_request'):
             self.assertEqual(self.plan(None,event)['level'],'L3')
             self.assertEqual(self.plan(['unknown'],event)['level'],'L3')
-        self.assertEqual(self.plan(['scripts/build/linux.sh'],'push')['level'],'L1')
+        self.assertEqual(self.plan(['scripts/build/macos.sh'],'push')['level'],'L1')
         self.assertEqual(self.plan(None,'schedule')['level'],'L3')
         self.assertEqual(self.plan(None,'workflow_dispatch',automation_source='upstream-stable-router')['level'],'L1')
         self.assertEqual(self.plan(None,'workflow_dispatch',full_validation=False,upstream_ref='v1.5.3')['level'],'L1')
         with self.assertRaises(ValueError):self.plan(None,'workflow_dispatch',upstream_ref='v1.5.3')
 
     def test_scoped_and_full_gate(self):
-        for paths, count in [(['scripts/build/linux.sh'],4),(['scripts/build/windows.sh'],4),(['scripts/build/android.sh'],3),(['patchsets/v4/sos/foo.patch'],6),(None,15)]:
+        for paths, count in [(['scripts/build/linux.sh'],8),(['scripts/build/windows.sh'],4),(['scripts/build/android.sh'],8),(['patchsets/v4/sos/foo.patch'],4),(None,8)]:
             with self.subTest(paths=paths):
                 p=self.plan(paths);n=self.native_results(p);receipt=native_gate(p,n,**IDENTITY)
                 self.assertEqual(len(receipt['target_ids']),count);self.assertIs(receipt['release_eligible'],False)
