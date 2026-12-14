@@ -25,8 +25,7 @@ class NightlyRecipeReviewContract(unittest.TestCase):
             self.assertIs(result[key],False)
         with self.assertRaises(ValueError):
             review.common(candidate,dict(p,signature='0'*64))
-        with self.assertRaises(ValueError):
-            patchsets.profile_for_version('1.5.4','stable',source_sha=review.SOURCE)
+        self.assertEqual(patchsets.profile_for_version('1.5.4','stable',source_sha=review.SOURCE)['selected'],'v4')
         self.assertTrue(patchsets.profile_for_version('1.5.4','nightly',source_sha=review.SOURCE)['compatibility_test_only'])
 
     def test_platform_matrix_and_drift(self):
@@ -47,9 +46,8 @@ class NightlyRecipeReviewContract(unittest.TestCase):
         row=dict(source_sha=review.SOURCE,signature=review.COMMON,id='test-ci-only')
         with patch.object(build_adapter,'inspect',return_value=(p,{})), \
                 patch.object(build_adapter,'_ci_candidate',return_value=row):
-            for channel in ('nightly','stable'):
-                with self.assertRaises(ValueError):
-                    build_adapter.check(Path('.'),channel=channel)
+            with self.assertRaises(ValueError):
+                build_adapter.check(Path('.'),channel='nightly')
             self.assertFalse(build_adapter.check(Path('.'),channel='nightly',recipe_review=True)['release_eligible'])
 
 

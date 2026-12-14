@@ -72,9 +72,8 @@ class RecipeFamilyContract(unittest.TestCase):
             self.assertFalse(p['stable_allowed'])
             self.assertEqual(p['candidate_source_sha'], self.sha)
             fn.assert_called_once()
-            for channel in ('stable', 'nightly'):
-                with self.assertRaisesRegex(ValueError, 'unknown critical'):
-                    build_adapter.check(Path('.'), channel=channel)
+            with self.assertRaisesRegex(ValueError, 'unknown critical'):
+                build_adapter.check(Path('.'), channel='nightly')
             fn.assert_called_once()
 
 

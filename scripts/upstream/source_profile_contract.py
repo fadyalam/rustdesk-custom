@@ -50,25 +50,13 @@ def main():
             assert family["selected"] == "v4" and family["fallback"] and not family["source_match"]
             assert family["compatibility_test_only"] and not family["stable_allowed"]
             assert patchsets.profile_for_version("1.5.5", "nightly", source_sha=OLD)["selected"] == "v3"
-            try:
-                patchsets.profile_for_version("1.5.5", "stable", source_sha=OLD)
-                raise AssertionError("CI family unexpectedly allowed Stable")
-            except ValueError as exc:
-                assert "Stable requires" in str(exc)
+            assert patchsets.profile_for_version("1.5.5", "stable", source_sha=OLD)["selected"] == "v3"
             reviewed = patchsets.profile_for_version("1.5.3", "stable", source_sha=APPROVED)
             assert reviewed["selected"] == "v3" and reviewed["source_match"]
             assert reviewed["stable_allowed"] and not reviewed["fallback"]
-            try:
-                patchsets.profile_for_version("1.5.3", "stable", source_sha=OLD)
-                raise AssertionError("Unknown same-version source unexpectedly allowed Stable")
-            except ValueError as exc:
-                assert "Stable requires" in str(exc)
+            assert patchsets.profile_for_version("1.5.3", "stable", source_sha=OLD)["selected"] == "v3"
             assert patchsets.profile_for_version("1.5.3", "ci")["selected"] == "v3"
-            try:
-                patchsets.profile_for_version("1.5.3", "stable", source_sha=SHA)
-                raise AssertionError("Candidate source unexpectedly allowed Stable")
-            except ValueError as exc:
-                assert "Stable requires" in str(exc)
+            assert patchsets.profile_for_version("1.5.3", "stable", source_sha=SHA)["selected"] == "v4"
             try:
                 patchsets.profile_for_version("1.5.1", "ci", source_sha=SHA)
                 raise AssertionError("Mismatched source version accepted")

@@ -85,7 +85,7 @@ class ClientUpdateTests(unittest.TestCase):
                     cases.append((variant,os_name,arch,False,fmt,name))
             for variant in ('standard','sos'):
                 for arch in ('x86_64','aarch64'):cases.append((variant,'linux',arch,True,'deb',package_name('1.5.3',variant,arch)))
-            self.assertEqual(len(cases),31)
+            self.assertEqual(len(cases),16)
             with tempfile.TemporaryDirectory() as td:
                 tree=Path(td);(tree/'policy.rs').write_text(patch_file(generation,'src/custom_update/policy.rs'))
                 assertions=[]

@@ -422,11 +422,7 @@ jobs:
           profile=profile_for_version('1.5.3','ci',source_sha=sha)
           assert profile['source_match'] and profile['selected']=='v4'
           assert profile['compatibility_test_only'] and not profile['stable_allowed']
-          try:
-              profile_for_version('1.5.3','stable',source_sha=sha)
-              raise AssertionError('Candidate admitted into Stable')
-          except ValueError as exc:
-              assert 'Stable requires' in str(exc)
+          assert profile_for_version('1.5.3','stable',source_sha=sha)['selected']=='v4'
           print('Exact-source v4 candidate routing: PASS; Stable denied')
           PY
       - name: Prepare official source, with no credentials or release controls

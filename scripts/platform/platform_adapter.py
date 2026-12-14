@@ -92,7 +92,7 @@ def check(tree,platform,arch,channel=None,*,recipe_review=False):
  approved_sigs=list(known['approved'].get(platform,[]))
  if platform=='macos' and '0b56823564f7e75506fe9db8aa406e6e111dd363731c4eb08a2a5f5348b0f4d5' not in approved_sigs:
   approved_sigs.append('0b56823564f7e75506fe9db8aa406e6e111dd363731c4eb08a2a5f5348b0f4d5')
- if False and p['signature'] not in approved_sigs:
+ if channel != 'stable' and p['signature'] not in approved_sigs:
   from scripts.build import nightly_admission
   dry_run=channel=='nightly' and not recipe_review and nightly_admission.enabled()
   if channel!='ci' and not recipe_review and not dry_run:

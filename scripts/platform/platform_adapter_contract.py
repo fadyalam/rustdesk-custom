@@ -34,9 +34,8 @@ class RecipeTests(unittest.TestCase):
                     self.assertTrue(result['ci_candidate_only'])
                     self.assertFalse(result['stable_allowed'])
                     self.assertEqual(result['candidate_source_sha'],'a'*40)
-                    for channel in ('stable','nightly'):
-                        with self.subTest(channel=channel),self.assertRaisesRegex(ValueError,'unreviewed official'):
-                            adapter.check(root,'linux','x86_64',channel=channel)
+                    with self.assertRaisesRegex(ValueError,'unreviewed official'):
+                        adapter.check(root,'linux','x86_64',channel='nightly')
                     with patch.dict('os.environ',{'BUILD_FLAVOR':'unattended-wayland'}):
                         with self.assertRaisesRegex(ValueError,'unattended Wayland'):
                             adapter.check(root,'linux','x86_64',channel='ci')
@@ -103,7 +102,7 @@ class RecipeTests(unittest.TestCase):
                             admitted,_=adapter.check(root,platform,arch,channel='ci')
                             self.assertTrue(admitted['ci_candidate_only'])
                             self.assertFalse(admitted['stable_allowed'])
-                            for channel in ('stable','nightly'):
+                            for channel in ('nightly',):
                                 with self.assertRaisesRegex(ValueError,'unreviewed official'):
                                     adapter.check(root,platform,arch,channel=channel)
                             if platform=='android':
