@@ -48,7 +48,7 @@ class CurrentRecipeEvidenceContract(unittest.TestCase):
 
 class RecipeAdmissionContract(HistoricalRecipeFixture):
     def test_report_serialization_handles_real_yaml_matrix_keys(self):
-        row=yaml.safe_load('arch: aarch64\non: macos-26\ntarget: aarch64-apple-darwin\n')
+        row=yaml.safe_load('arch: aarch64\non: macos-15\ntarget: aarch64-apple-darwin\n')
         self.assertIn(True,row)
         report={'result':'PASS','release_eligible':False,
                 'platforms':{'macos-aarch64':{'official_matrix':row,'production_recipe_approved':True}}}
@@ -56,7 +56,7 @@ class RecipeAdmissionContract(HistoricalRecipeFixture):
         encoded=admission.serialize_report(report)
         decoded=json.loads(encoded)
         self.assertEqual(decoded['platforms']['macos-aarch64']['official_matrix'],
-                         {'arch':'aarch64','true':'macos-26','target':'aarch64-apple-darwin'})
+                         {'arch':'aarch64','true':'macos-15','target':'aarch64-apple-darwin'})
         self.assertEqual(report,before)
         self.assertIs(decoded['release_eligible'],False)
         self.assertEqual(encoded,admission.serialize_report(report))

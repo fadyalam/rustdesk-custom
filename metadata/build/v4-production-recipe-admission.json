@@ -207,7 +207,7 @@
           "signature": "4ce88d3e563be3c68b19dd2286cc053304774d6aab74b4373ad56fa4056ec433",
           "runners": {
             "x86_64": "macos-26-intel",
-            "aarch64": "macos-26"
+            "aarch64": "macos-15"
           }
         }
       }
@@ -242,7 +242,7 @@
           "signature": "4ce88d3e563be3c68b19dd2286cc053304774d6aab74b4373ad56fa4056ec433",
           "runners": {
             "x86_64": "macos-26-intel",
-            "aarch64": "macos-26"
+            "aarch64": "macos-15"
           }
         }
       }

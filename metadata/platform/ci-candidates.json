@@ -121,7 +121,7 @@
       ],
       "runners": {
         "x86_64": "macos-26-intel",
-        "aarch64": "macos-26"
+        "aarch64": "macos-15"
       },
       "ci_only": true,
       "stable_allowed": false,
@@ -139,7 +139,7 @@
       ],
       "runners": {
         "x86_64": "macos-26-intel",
-        "aarch64": "macos-26"
+        "aarch64": "macos-15"
       },
       "ci_only": true,
       "stable_allowed": false,
@@ -220,7 +220,7 @@
       ],
       "runners": {
         "x86_64": "macos-26-intel",
-        "aarch64": "macos-26"
+        "aarch64": "macos-15"
       },
       "ci_only": true,
       "stable_allowed": false,
@@ -307,7 +307,7 @@
       ],
       "runners": {
         "x86_64": "macos-26-intel",
-        "aarch64": "macos-26"
+        "aarch64": "macos-15"
       },
       "ci_only": true,
       "stable_allowed": false,
@@ -384,7 +384,7 @@
       ],
       "runners": {
         "x86_64": "macos-26-intel",
-        "aarch64": "macos-26"
+        "aarch64": "macos-15"
       },
       "source_sha": "7c980dfa24fedfc700df196adfe2d6db1912a7d8",
       "upstream_version": "1.5.4",
@@ -463,7 +463,7 @@
       ],
       "runners": {
         "x86_64": "macos-26-intel",
-        "aarch64": "macos-26"
+        "aarch64": "macos-15"
       },
       "source_sha": "c8fcee54fa301850cbe22190e0c2dc38ba4f67bf",
       "upstream_version": "1.5.5",

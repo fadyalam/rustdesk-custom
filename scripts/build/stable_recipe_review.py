@@ -22,7 +22,7 @@ PLATFORMS = {"linux":"ec1318d8e03b9964ccaebceb09f28b73704f6e310bea2f669658116cc8
 RUNNERS = {
     'windows': {'x86_64': 'windows-2022', 'aarch64': 'windows-11-arm'},
     'linux': {'x86_64': 'ubuntu-22.04', 'aarch64': 'ubuntu-22.04-arm'},
-    'macos': {'x86_64': 'macos-26-intel', 'aarch64': 'macos-26'},
+    'macos': {'x86_64': 'macos-26-intel', 'aarch64': 'macos-15'},
     'android': {'aarch64': 'ubuntu-24.04', 'armv7': 'ubuntu-24.04', 'x86_64': 'ubuntu-24.04'},
 }
 SUPPLEMENTAL = {'windows-aarch64-standard', 'windows-aarch64-sos'}

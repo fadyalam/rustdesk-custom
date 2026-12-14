@@ -3,7 +3,7 @@
   "profiles": [
     {
       "signature": "5acdbd9188cb99818279905269af874cfab742981106b61b7952d7451c0047b3",
-      "runner": "macos-26",
+      "runner": "macos-15",
       "upstream_runner": "macos-15",
       "target": "aarch64-apple-darwin",
       "triplet": "arm64-osx",
@@ -20,7 +20,7 @@
     },
     {
       "signature": "64ea97dc089c86f0133fc9e03e01781164347dd6a543b76c205cca2b2af144c1",
-      "runner": "macos-26",
+      "runner": "macos-15",
       "upstream_runner": "macos-15",
       "target": "aarch64-apple-darwin",
       "triplet": "arm64-osx",
@@ -37,7 +37,7 @@
     },
     {
       "signature": "7d76ec9e32c7fcae7a7d9d51e623e6db43078061c1cb671cbb00455a58a7bb47",
-      "runner": "macos-26",
+      "runner": "macos-15",
       "upstream_runner": "macos-15",
       "target": "aarch64-apple-darwin",
       "triplet": "arm64-osx",
@@ -54,8 +54,8 @@
     },
     {
       "signature": "b521395a464997d9aab164509876a199669b7c3e29220c77c9f5b747f46f14f2",
-      "runner": "macos-26",
-      "upstream_runner": "macos-26",
+      "runner": "macos-15",
+      "upstream_runner": "macos-15",
       "target": "aarch64-apple-darwin",
       "triplet": "arm64-osx",
       "rust": "1.81",

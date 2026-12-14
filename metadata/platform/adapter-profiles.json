@@ -1908,7 +1908,7 @@
       "upstream_sha": "f4c0b13df71ec343b57fc98ae39c4b81845624cb",
       "platform": "macos",
       "architecture": "aarch64",
-      "runner": "macos-26",
+      "runner": "macos-15",
       "target": "aarch64-apple-darwin",
       "triplet": "arm64-osx",
       "official_matrix": {
@@ -2069,7 +2069,7 @@
       "upstream_sha": "95cca3f661f635b3cc85c04935fe8d96d8f432ef",
       "platform": "macos",
       "architecture": "aarch64",
-      "runner": "macos-26",
+      "runner": "macos-15",
       "signature": "7d76ec9e32c7fcae7a7d9d51e623e6db43078061c1cb671cbb00455a58a7bb47",
       "review_scope": "exact-source static interface review",
       "review_report": "docs/audits/nightly-interfaces-43062159481/review.json",
@@ -2261,13 +2261,13 @@
     {
       "platform": "macos",
       "architecture": "aarch64",
-      "runner": "macos-26",
-      "upstream_runner": "macos-26",
+      "runner": "macos-15",
+      "upstream_runner": "macos-15",
       "target": "aarch64-apple-darwin",
       "triplet": "arm64-osx",
       "official_matrix": {
         "target": "aarch64-apple-darwin",
-        "os": "macos-26",
+        "os": "macos-15",
         "extra-build-args": "--screencapturekit",
         "extra-cargo-features": ",screencapturekit",
         "arch": "aarch64",
@@ -2534,7 +2534,7 @@
         "Compared exact upstream macOS build jobs at 4ec4ec3d14e5e191b1bbc53003bd37f9357c7d11 and f4c0b13df71ec343b57fc98ae39c4b81845624cb. The only line-level change inside build-for-macOS is the ARM64 matrix runner label: macos-14 to macos-15.",
         "build.py, build.rs, Cargo.toml, flutter/pubspec.yaml and .github/workflows/bridge.yml are byte-identical between the two source commits. The ARM64 Flutter 3.44.9 SDK selection, dedicated bridge artifact, CocoaPods setting, GNU-sed source adaptation, deployment-target transformation and named build commands are unchanged.",
         "The exact new platform adapter signature is 5acdbd9188cb99818279905269af874cfab742981106b61b7952d7451c0047b3. The same signature applies to both architectures because the reviewed identity binds the complete macOS job matrix.",
-        "Runner migration distinguishes the previously reviewed baseline label from the exact current upstream matrix label. macos-15 maps to macos-26 for ARM64; macos-15-intel maps to macos-26-intel for x86_64. Unknown future labels fail closed.",
+        "Runner migration distinguishes the previously reviewed baseline label from the exact current upstream matrix label. macos-15 maps to macos-15 for ARM64; macos-15-intel maps to macos-26-intel for x86_64. Unknown future labels fail closed.",
         "Static recipe review only. This approval does not claim that either macOS 26 native build, package, signing or runtime validation has passed."
       ]
     },

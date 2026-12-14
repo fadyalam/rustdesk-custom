@@ -31,7 +31,7 @@ CI_PLATFORM_RUNNERS = {
  'linux': {'x86_64':'ubuntu-22.04','aarch64':'ubuntu-22.04-arm'},
  'windows': {'x86_64':'windows-2022'},
  'android': {'aarch64':'ubuntu-24.04','armv7':'ubuntu-24.04','x86_64':'ubuntu-24.04'},
- 'macos': {'x86_64':'macos-26-intel','aarch64':'macos-26'},
+ 'macos': {'x86_64':'macos-26-intel','aarch64':'macos-15'},
 }
 
 def _ci_platform_candidate(tree,p,platform,arch):

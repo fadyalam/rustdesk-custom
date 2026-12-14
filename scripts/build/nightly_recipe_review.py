@@ -17,7 +17,7 @@ PLATFORMS = {
     'linux': ('e0088ad3904b46512dbee723259d39c34e8abad6da7f70bd04922119a03abc30',
               {'x86_64':'ubuntu-22.04','aarch64':'ubuntu-22.04-arm'}),
     'macos': ('4d5e2bbd778390f6a81b66083c193e44b811eab887c5b21424815f1d68150bfc',
-              {'x86_64':'macos-26-intel','aarch64':'macos-26'}),
+              {'x86_64':'macos-26-intel','aarch64':'macos-15'}),
     'android': ('c6af6e0b7aafc65c2bd8a019ee2c3ff6fb6f1a8cb7c35ed604bff942a586d4e0',
                 {'aarch64':'ubuntu-24.04','armv7':'ubuntu-24.04','x86_64':'ubuntu-24.04'}),
 }

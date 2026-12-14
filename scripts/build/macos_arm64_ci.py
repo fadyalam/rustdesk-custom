@@ -56,7 +56,7 @@ INPUTS = TRANSFORMS + BRIDGE_FILES
 PROTECTED = tuple(sorted((set(adapter.FILES) | set(PINNED_BLOBS)) - set(INPUTS)))
 RECEIPT = 'macos-arm64-ci-transform.json'
 BRIDGE_INFO = 'macos-arm64-ci-bridge-info.json'
-TOOLS = {'runner':'macos-26', 'upstream_runner':'macos-26',
+TOOLS = {'runner':'macos-15', 'upstream_runner':'macos-15',
          'target':'aarch64-apple-darwin','triplet':'arm64-osx',
          'rust':'1.81','flutter':'3.44.9',
          'vcpkg':'9e593bb18ea69cc5095e012465dcd675a822ed0d'}
@@ -92,7 +92,7 @@ def context(tree, *, worker=False):
         require(Path(tree).resolve()==Path('.work/native/source').resolve() and
                 os.environ.get('PLATFORM')=='macos' and os.environ.get('PLATFORM_ARCH')=='aarch64' and
                 os.environ.get('VARIANT') in ('standard','sos') and
-                os.environ.get('EXPECTED_RUNNER')=='macos-26' and
+                os.environ.get('EXPECTED_RUNNER')=='macos-15' and
                 os.environ.get('RUSTDESK_ID_SERVER')=='test.invalid',
                 'isolated native worker required')
     else:
