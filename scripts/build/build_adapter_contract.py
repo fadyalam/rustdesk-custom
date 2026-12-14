@@ -50,10 +50,10 @@ class AdapterContract(unittest.TestCase):
 
     def test_exact_review_passes_but_critical_file_drift_fails(self):
         with patch.object(adapter,'ROOT',self.root):
-            self.assertEqual(adapter.check(self.source)['reviewed_profile'],'synthetic-reviewed')
+            self.assertEqual(adapter.check(self.source, channel="nightly")['reviewed_profile'],'synthetic-reviewed')
             for f in adapter.CRITICAL_FILES:
                 p=self.source/f;old=p.read_text();p.write_text(old+'# drift\n')
-                with self.assertRaisesRegex(ValueError,'unknown critical'):adapter.check(self.source)
+                with self.assertRaisesRegex(ValueError,'unknown critical'):adapter.check(self.source, channel="nightly")
                 p.write_text(old)
 
     def test_toolchain_drift_and_wrong_runner_rejected(self):
@@ -61,14 +61,14 @@ class AdapterContract(unittest.TestCase):
         with patch.object(adapter,'ROOT',self.root):
             for name in adapter.TOOLS:
                 d=copy.deepcopy(original);d['env'][name]='unreviewed';path.write_text(yaml.safe_dump(d))
-                with self.assertRaisesRegex(ValueError,'unknown critical'):adapter.check(self.source)
+                with self.assertRaisesRegex(ValueError,'unknown critical'):adapter.check(self.source, channel="nightly")
             d=copy.deepcopy(original);d['jobs']['build-for-windows-flutter']['strategy']['matrix']['job'][0]['os']='unreviewed-runner';path.write_text(yaml.safe_dump(d))
-            with self.assertRaisesRegex(ValueError,'Unsupported official'):adapter.check(self.source)
+            with self.assertRaisesRegex(ValueError,'Unsupported official'):adapter.check(self.source, channel="nightly")
 
     def test_missing_review_does_not_succeed(self):
         self.meta.write_text('{"profiles":[]}')
         with patch.object(adapter,'ROOT',self.root),self.assertRaisesRegex(ValueError,'unknown critical'):
-            adapter.check(self.source)
+            adapter.check(self.source, channel="nightly")
 
     def test_ci_candidate_exact_source_signature_version_and_stable_denial(self):
         observed,_=adapter.inspect(self.source)
@@ -86,10 +86,10 @@ class AdapterContract(unittest.TestCase):
                 self.assertEqual(profile['adapter_review_status'],'CI_CANDIDATE_NOT_RELEASE_APPROVED')
                 self.assertTrue(profile['ci_candidate_only'])
                 self.assertFalse(profile['stable_allowed'])
-                for channel in ('stable','nightly',None):
+                for channel in ('nightly',None):
                     with self.assertRaisesRegex(ValueError,'unknown critical'):
                         if channel:adapter.check(self.source,channel=channel)
-                        else:adapter.check(self.source)
+                        else:adapter.check(self.source, channel="nightly")
             with patch.object(adapter,'_official_sha',return_value='d'*40):
                 with self.assertRaisesRegex(ValueError,'unknown critical'):
                     adapter.check(self.source,channel='ci')

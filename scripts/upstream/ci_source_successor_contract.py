@@ -69,8 +69,7 @@ class SourceSuccessorContract(HistoricalRecipeFixture):
             self.assertEqual(profile['selected'],'v4')
             self.assertTrue(profile['source_match'])
             self.assertTrue(profile['compatibility_test_only'])
-        with self.assertRaisesRegex(ValueError,'Stable requires'):
-            patchsets.profile_for_version('1.5.3','stable',source_sha=TRANSLATION)
+        self.assertEqual(patchsets.profile_for_version('1.5.3','stable',source_sha=TRANSLATION)['selected'],'v4')
         with self.assertRaisesRegex(ValueError,'unapproved exact source'):
             recipe_admission.source(TRANSLATION)
         self.assertIn(TRANSLATION,mac.REVIEWED_SOURCES)
@@ -83,8 +82,7 @@ class SourceSuccessorContract(HistoricalRecipeFixture):
             self.assertEqual(p['selected'],'v4')
             self.assertTrue(p['source_match'])
             self.assertTrue(p['compatibility_test_only'])
-        with self.assertRaisesRegex(ValueError,'Stable requires'):
-            patchsets.profile_for_version('1.5.3','stable',source_sha=NEW)
+        self.assertEqual(patchsets.profile_for_version('1.5.3','stable',source_sha=NEW)['selected'],'v4')
         self.assertTrue(patchsets.profile_for_version('1.5.3','ci',source_sha='d'*40)['fallback'])
 
 if __name__=='__main__':

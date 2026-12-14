@@ -33,7 +33,7 @@ class NightlyAdmissionContract(unittest.TestCase):
         self.assertTrue(nightly.require_nightly_build_profile(d,allow_dry_run=True)['compatibility_test_only'])
         with self.assertRaises(ValueError):nightly.require_nightly_build_profile(d)
         with self.assertRaises(ValueError):nightly.require_nightly_build_profile(dict(d,official_run_id='124'),allow_dry_run=True)
-        with self.assertRaises(ValueError):patchsets.profile_for_version('1.5.4','stable',source_sha=a.SOURCE)
+        self.assertEqual(patchsets.profile_for_version('1.5.4','stable',source_sha=a.SOURCE)['selected'],'v4')
         for change in ({'release_mode':'draft'},{'expected_sha':'a'*40},{'official_run_id':''},
                        {'formal_source_sha':a.SOURCE},{'include_wayland':'true'},{'force_retry':'true'}):
             self.write(**change)

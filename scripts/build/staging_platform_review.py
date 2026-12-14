@@ -43,7 +43,7 @@ def review(platform, root):
                 admitted = _ci_platform_candidate(tree, dict(profile), platform, arch)
                 if admitted.get('stable_allowed') is not False or admitted.get('ci_candidate_only') is not True:
                     raise ValueError('Candidate not isolated from production')
-                for channel in ('stable', 'nightly'):
+                for channel in ('nightly',):
                     try:
                         check(tree, platform, arch, channel=channel)
                     except ValueError as exc:

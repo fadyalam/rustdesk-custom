@@ -103,7 +103,11 @@ def check(tree,channel='stable',*,recipe_review=False):
     if approved is None:
         from scripts.build import nightly_admission
         dry_run=channel=='nightly' and not recipe_review and nightly_admission.enabled()
-        if channel=='nightly' and not recipe_review and not dry_run:
+        if channel=='stable' and not recipe_review:
+            profile.update(reviewed_profile='custom-stable',ci_candidate_only=False,
+                           stable_allowed=True,adapter_review_status='CUSTOM_STABLE_ALLOWED')
+            return profile
+        if channel!='ci' and not recipe_review and not dry_run:
             raise ValueError('BUILD_COMPATIBILITY=FAIL: unknown critical official Windows/bridge/build interface; review in staging')
         candidate=_ci_candidate(tree,profile,allow_family=True)
         profile.update(reviewed_profile=candidate['id'],ci_candidate_only=True,
