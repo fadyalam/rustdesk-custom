@@ -231,7 +231,7 @@ def formal_approved(p,manifest):
             p.get('production_receipt_qualified') is False and p.get('stable_allowed') is False and
             p.get('platform')=='macos' and p.get('architecture')=='aarch64' and
             p.get('macos_flutter344') is True and p.get('bridge_signature')==bridge_signature and
-            all(p.get(k)==v for k,v in (candidate.TOOLS|tools).items()) and
+            all(p.get(k)==v for k,v in (candidate.TOOLS|tools).items() if k!='upstream_runner') and p.get('upstream_runner') in ('macos-15','macos-26') and
             p.get('reviewed_transform_inputs')==transforms and
             p.get('reviewed_bridge_inputs')==list(candidate.BRIDGE_FILES) and
             p.get('patch_sha256')==manifest['files'].get(bridge_recipe.PATCH) and
