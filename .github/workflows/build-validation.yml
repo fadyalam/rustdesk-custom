@@ -161,6 +161,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 240
     strategy:
+      max-parallel: 1
       fail-fast: false
       matrix: ${{ fromJSON(needs.matrix-plan.outputs.package) }}
     defaults:
@@ -431,6 +432,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 240
     strategy:
+      max-parallel: 1
       fail-fast: false
       matrix: ${{ fromJSON(needs.matrix-plan.outputs.windows_arm64) }}
     defaults:

@@ -8,6 +8,7 @@ jobs:
   transport:
     name: Strict TLS failover (${{ matrix.runner }})
     strategy:
+      max-parallel: 1
       fail-fast: false
       matrix:
         runner: [ubuntu-22.04, windows-2022, macos-15]
