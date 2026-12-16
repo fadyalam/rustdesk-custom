@@ -50,7 +50,16 @@ jobs:
       run: python3 -m scripts.release.coordinator_lite verify-worker
     - name: Isolated reviewed parser environment
       run: |
-        python3 -m venv .work/python
+        if command -v python3 >/dev/null 2>&1 && python3 -c '' 2>/dev/null; then
+          python3 -m venv .work/python
+        elif command -v python >/dev/null 2>&1 && python -c '' 2>/dev/null; then
+          python -m venv .work/python
+        else
+          py -3 -m venv .work/python
+        fi
+        if [[ -f .work/python/Scripts/python.exe && ! -f .work/python/Scripts/python3.exe ]]; then
+          cp .work/python/Scripts/python.exe .work/python/Scripts/python3.exe
+        fi
         if [[ "$RUNNER_OS" == "Windows" ]]; then
           .work/python/Scripts/python.exe -m pip install -r requirements.txt
           echo "$PWD/.work/python/Scripts" >> "$GITHUB_PATH"
