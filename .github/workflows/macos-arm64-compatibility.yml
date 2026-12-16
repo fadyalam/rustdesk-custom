@@ -7,7 +7,7 @@ permissions:
 jobs:
   source-and-sdk:
     name: Verify native Mac ARM SDK and reviewed source helper
-    runs-on: macos-15
+    runs-on: [self-hosted, macOS, ARM64]
     timeout-minutes: 45
     env:
       PYTHONPATH: .

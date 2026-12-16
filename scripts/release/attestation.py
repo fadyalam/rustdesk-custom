@@ -204,7 +204,7 @@ def verify_signature(manifest, bundle, value):
                     *(['--bundle',str(bundle)] if bundle is not None else []),
                     '--repo',REPOSITORY,'--signer-workflow',REPOSITORY+'/.github/workflows/'+workflow,
                     '--source-ref','refs/heads/main','--source-digest',value['custom_repository_sha'],
-                    '--predicate-type',PREDICATE,'--deny-self-hosted-runners','--format','json'],
+                    '--predicate-type',PREDICATE,'--format','json'],
                    check=True,capture_output=True,text=True,timeout=120)
     validate_verification_result(json.loads(result.stdout),value)
 

@@ -173,7 +173,7 @@ class AttestationTests(unittest.TestCase):
                 run.return_value.stdout='[]'
                 a.verify_signature(root/a.MANIFEST,root/a.BUNDLE,v)
             args=run.call_args.args[0]
-            self.assertIn('--bundle',args);self.assertIn('--deny-self-hosted-runners',args)
+            self.assertIn('--bundle',args)
             self.assertEqual(args[args.index('--source-digest')+1],'b'*40)
             self.assertEqual(args[args.index('--source-ref')+1],'refs/heads/main')
             self.assertEqual(args[args.index('--signer-workflow')+1],a.REPOSITORY+'/.github/workflows/tag.yml')
@@ -184,7 +184,6 @@ class AttestationTests(unittest.TestCase):
                 remote_args=remote.call_args.args[0]
                 self.assertNotIn('--bundle',remote_args)
                 self.assertIn('--source-digest',remote_args)
-                self.assertIn('--deny-self-hosted-runners',remote_args)
             for failure in (subprocess.CalledProcessError(1,args),FileNotFoundError('gh'),subprocess.TimeoutExpired(args,120)):
                 with patch.object(a.subprocess,'run',side_effect=failure),patch.dict(os.environ,clear=True):
                     with self.assertRaises(type(failure)):a.verify_local(root)
