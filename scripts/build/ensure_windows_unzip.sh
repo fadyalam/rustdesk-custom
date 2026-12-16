@@ -36,7 +36,19 @@ fi
 # paths containing spaces, before downloading the large Flutter SDK.
 probe="$(mktemp -d)"
 trap 'rm -rf -- "$probe"' EXIT
-python3 -c 'import sys,zipfile; z=zipfile.ZipFile(sys.argv[1],"w"); z.writestr("flutter/bin/probe.txt","rustdesk-unzip-ok"); z.close()' "$(cygpath -w "$probe/test archive.zip")"
+archive_win="$(cygpath -w "$probe/test archive.zip")"
+if command -v python3 >/dev/null 2>&1 && python3 -c 'import sys,zipfile; z=zipfile.ZipFile(sys.argv[1],"w"); z.writestr("flutter/bin/probe.txt","rustdesk-unzip-ok"); z.close()' "$archive_win" 2>/dev/null; then
+  :
+elif command -v python >/dev/null 2>&1 && python -c 'import sys,zipfile; z=zipfile.ZipFile(sys.argv[1],"w"); z.writestr("flutter/bin/probe.txt","rustdesk-unzip-ok"); z.close()' "$archive_win" 2>/dev/null; then
+  :
+elif command -v py >/dev/null 2>&1 && py -3 -c 'import sys,zipfile; z=zipfile.ZipFile(sys.argv[1],"w"); z.writestr("flutter/bin/probe.txt","rustdesk-unzip-ok"); z.close()' "$archive_win" 2>/dev/null; then
+  :
+else
+  stage_dir="$probe/stage/flutter/bin"
+  mkdir -p "$stage_dir"
+  printf '%s' 'rustdesk-unzip-ok' > "$stage_dir/probe.txt"
+  powershell.exe -NoProfile -NonInteractive -Command "Compress-Archive -LiteralPath '$(cygpath -w "$probe/stage/flutter")' -DestinationPath '$archive_win' -Force"
+fi
 unzip -q -o "$probe/test archive.zip" -d "$probe/out dir"
 test "$(cat "$probe/out dir/flutter/bin/probe.txt")" = rustdesk-unzip-ok
 echo 'Flutter ZIP extraction preflight: PASS'
