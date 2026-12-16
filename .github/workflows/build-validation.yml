@@ -160,8 +160,11 @@ jobs:
     name: Fixture ${{ matrix.platform }} ${{ matrix.arch }} ${{ matrix.variant }} (no publication)
     runs-on: ${{ matrix.runner == 'macos-15' && fromJSON('["self-hosted","macOS","ARM64"]') || matrix.runner == 'macos-26-intel' && fromJSON('["self-hosted","macOS","X64"]') || matrix.runner == 'windows-2022' && fromJSON('["self-hosted","Windows","X64"]') || matrix.runner }}
     timeout-minutes: 240
+    concurrency:
+      group: host-${{ startsWith(matrix.runner, 'macos-') && 'macbook-air' || matrix.runner == 'windows-2022' && 'win11-i7-x64' || format('hosted-{0}-{1}', matrix.runner, matrix.variant || 'default') }}-${{ github.run_id }}
+      cancel-in-progress: false
     strategy:
-      max-parallel: 1
+      max-parallel: 2
       fail-fast: false
       matrix: ${{ fromJSON(needs.matrix-plan.outputs.package) }}
     defaults:
@@ -431,8 +434,11 @@ jobs:
     needs: [matrix-plan, compatibility, formal-prepare, macos-arm64-bridge]
     runs-on: ${{ matrix.runner == 'macos-15' && fromJSON('["self-hosted","macOS","ARM64"]') || matrix.runner == 'macos-26-intel' && fromJSON('["self-hosted","macOS","X64"]') || matrix.runner == 'windows-2022' && fromJSON('["self-hosted","Windows","X64"]') || matrix.runner }}
     timeout-minutes: 240
+    concurrency:
+      group: host-${{ startsWith(matrix.runner, 'macos-') && 'macbook-air' || matrix.runner == 'windows-2022' && 'win11-i7-x64' || format('hosted-{0}-{1}', matrix.runner, matrix.variant || 'default') }}-${{ github.run_id }}
+      cancel-in-progress: false
     strategy:
-      max-parallel: 1
+      max-parallel: 2
       fail-fast: false
       matrix: ${{ fromJSON(needs.matrix-plan.outputs.windows_arm64) }}
     defaults:
