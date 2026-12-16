@@ -158,7 +158,7 @@ jobs:
     needs: [matrix-plan, compatibility, macos-arm64-bridge, formal-prepare]
     if: ${{ always() && !cancelled() && needs.matrix-plan.result == 'success' && needs.matrix-plan.outputs.has_package == 'true' && needs.compatibility.result == 'success' && needs.formal-prepare.result == 'success' && (needs.matrix-plan.outputs.need_bridge != 'true' || needs.macos-arm64-bridge.result == 'success') }}
     name: Fixture ${{ matrix.platform }} ${{ matrix.arch }} ${{ matrix.variant }} (no publication)
-    runs-on: ${{ matrix.runner == 'macos-15' && fromJSON('["self-hosted","macOS","ARM64"]') || matrix.runner }}
+    runs-on: ${{ matrix.runner == 'macos-15' && fromJSON('["self-hosted","macOS","ARM64"]') || matrix.runner == 'macos-26-intel' && fromJSON('["self-hosted","macOS","X64"]') || matrix.runner == 'windows-2022' && fromJSON('["self-hosted","Windows","X64"]') || matrix.runner }}
     timeout-minutes: 240
     strategy:
       max-parallel: 1
@@ -429,7 +429,7 @@ jobs:
     name: Supplemental Windows ARM64 ${{ matrix.variant }} (no publication)
     if: ${{ needs.matrix-plan.outputs.has_windows_arm64 == 'true' }}
     needs: [matrix-plan, compatibility, formal-prepare, macos-arm64-bridge]
-    runs-on: ${{ matrix.runner == 'macos-15' && fromJSON('["self-hosted","macOS","ARM64"]') || matrix.runner }}
+    runs-on: ${{ matrix.runner == 'macos-15' && fromJSON('["self-hosted","macOS","ARM64"]') || matrix.runner == 'macos-26-intel' && fromJSON('["self-hosted","macOS","X64"]') || matrix.runner == 'windows-2022' && fromJSON('["self-hosted","Windows","X64"]') || matrix.runner }}
     timeout-minutes: 240
     strategy:
       max-parallel: 1

@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   windows-tools:
-    runs-on: windows-2022
+    runs-on: ["self-hosted", "Windows", "X64"]
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09

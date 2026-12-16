@@ -68,7 +68,7 @@ jobs:
 
   intel-runner:
     name: Verify migrated macOS 26 Intel runner
-    runs-on: macos-26-intel
+    runs-on: ["self-hosted", "macOS", "X64"]
     timeout-minutes: 10
     steps:
     - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09

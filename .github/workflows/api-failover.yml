@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         runner: [ubuntu-22.04, windows-2022, macos-15]
-    runs-on: ${{ matrix.runner == 'macos-15' && fromJSON('["self-hosted","macOS","ARM64"]') || matrix.runner }}
+    runs-on: ${{ matrix.runner == 'macos-15' && fromJSON('["self-hosted","macOS","ARM64"]') || matrix.runner == 'macos-26-intel' && fromJSON('["self-hosted","macOS","X64"]') || matrix.runner == 'windows-2022' && fromJSON('["self-hosted","Windows","X64"]') || matrix.runner }}
     timeout-minutes: 20
     defaults:
       run:

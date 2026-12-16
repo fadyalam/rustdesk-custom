@@ -402,7 +402,7 @@ jobs:
     name: Validate Windows helper compatibility
     needs: resolve
     if: inputs.channel != 'ci' && inputs.android_signing_smoke != true
-    runs-on: windows-2022
+    runs-on: ["self-hosted", "Windows", "X64"]
     timeout-minutes: 20
     env:
       HELPER_SHA: ${{ needs.resolve.outputs.helper_commit }}
