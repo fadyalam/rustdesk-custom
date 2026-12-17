@@ -13,8 +13,14 @@ python3 scripts/platform/platform_commands.py "$source" macos "$PLATFORM_ARCH" s
 triplet=$(python3 -c 'import json;print(json.load(open(".work/platform-profile.json"))["triplet"])')
 "$VCPKG_ROOT/vcpkg" install --triplet "$triplet" --x-install-root="$VCPKG_ROOT/installed" --x-manifest-root="$source"
 # Follow the exact official macOS ARM deployment-target adjustments.
-if [[ "$PLATFORM_ARCH" == x86_64 && "$(uname -m)" == arm64 ]]; then
+if [[ "$PLATFORM_ARCH" == x86_64 ]]; then
+    rm -rf "$source/target/release/liblibrustdesk.dylib"
     CARGO_BUILD_TARGET=x86_64-apple-darwin arch -x86_64 python3 scripts/platform/platform_commands.py "$source" macos "$PLATFORM_ARCH" build
+    dylib="$(find "$source/flutter/build/macos/Build/Products/Release/RustDesk.app" -name liblibrustdesk.dylib | head -n 1)"
+    if [[ -f "$source/target/x86_64-apple-darwin/release/liblibrustdesk.dylib" ]]; then
+        cp -f "$source/target/x86_64-apple-darwin/release/liblibrustdesk.dylib" "$dylib"
+    fi
+    file "$dylib"
 else
     python3 scripts/platform/platform_commands.py "$source" macos "$PLATFORM_ARCH" build
 fi
