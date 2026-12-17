@@ -215,9 +215,12 @@ mod scenarios {
         assert!(send_for(p.clone(), p.0.join("/api/login").unwrap().as_str(), Method::POST, headers, None).await.is_err());
         // Assert actual local-TLS selector events, not string matches on patch text.
         let mut records = serde_json::json!([]);
-        for _ in 0..20 {
+        for _ in 0..100 {
             records = engine.request(serde_json::json!({"op":"query","query":{"module":"api"}})).unwrap();
-            if records.as_array().unwrap().iter().any(|v|v["action"]=="api_request" && v["status"]==200) { break; }
+            let arr = records.as_array().unwrap();
+            let has_ok = arr.iter().any(|v|v["action"]=="api_request" && v["status"]==200);
+            let bodies_paired = arr.iter().filter(|v|v["action"]=="api_response_body").all(|b| arr.iter().any(|r| r["action"]=="api_request" && r["session"]==b["session"]));
+            if has_ok && bodies_paired { break; }
             tokio::time::sleep(Duration::from_millis(20)).await;
         }
         assert!(records.as_array().unwrap().iter().any(|v|v["action"]=="api_request" && v["status"]==200));
