@@ -426,7 +426,7 @@ jobs:
 
         Push-Location .work/topmost
 
-        & MSBuild.exe WindowInjection/WindowInjection.vcxproj /p:Configuration=Release /p:Platform=x64 /p:TargetVersion=Windows10
+        & MSBuild.exe WindowInjection/WindowInjection.vcxproj /p:Configuration=Release /p:Platform=x64 /p:TargetVersion=Windows10 /p:PlatformToolset=v143
 
         if ($LASTEXITCODE -ne 0) { throw ''WindowInjection build failed'' }
 

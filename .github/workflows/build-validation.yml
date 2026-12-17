@@ -298,8 +298,10 @@ jobs:
         run: |
           sdk=$(dirname "$(dirname "$(command -v flutter)")")
           patch="$PWD/.work/native/source/.github/patches/flutter_3.24.4_dropdown_menu_enableFilter.diff"
-          git -C "$sdk" apply --check "$patch"
-          git -C "$sdk" apply "$patch"
+          if ! git -C "$sdk" apply --reverse --check "$patch"; then
+            git -C "$sdk" apply --check "$patch"
+            git -C "$sdk" apply "$patch"
+          fi
       - name: Windows pinned native helper
         if: matrix.platform == 'windows'
         env:
@@ -308,7 +310,7 @@ jobs:
           git clone https://github.com/rustdesk-org/RustDeskTempTopMostWindow .work/topmost
           git -C .work/topmost checkout --detach "$HELPER_SHA"
           test "$(git -C .work/topmost rev-parse HEAD)" = "$HELPER_SHA"
-          MSBuild.exe .work/topmost/WindowInjection/WindowInjection.vcxproj -p:Configuration=Release -p:Platform=x64 -p:TargetVersion=Windows10
+          MSBuild.exe .work/topmost/WindowInjection/WindowInjection.vcxproj -p:Configuration=Release -p:Platform=x64 -p:TargetVersion=Windows10 -p:PlatformToolset=v143
           python3 -c 'from scripts.build.windows_arm64 import pe; pe(".work/topmost/WindowInjection/x64/Release/WindowInjection.dll","x86_64")'
       - name: Android official host dependencies
         if: matrix.platform == 'android'
@@ -542,7 +544,7 @@ jobs:
           git clone https://github.com/rustdesk-org/RustDeskTempTopMostWindow .work/topmost
           git -C .work/topmost checkout --detach "$HELPER_SHA"
           test "$(git -C .work/topmost rev-parse HEAD)" = "$HELPER_SHA"
-          MSBuild.exe .work/topmost/WindowInjection/WindowInjection.vcxproj -p:Configuration=Release -p:Platform=ARM64 -p:TargetVersion=Windows10
+          MSBuild.exe .work/topmost/WindowInjection/WindowInjection.vcxproj -p:Configuration=Release -p:Platform=ARM64 -p:TargetVersion=Windows10 -p:PlatformToolset=v143
           python3 -c 'from scripts.build.windows_arm64 import pe; pe(".work/topmost/WindowInjection/ARM64/Release/WindowInjection.dll")'
       - name: Shared native Windows build and EXE/MSI package validation
         env:

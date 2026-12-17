@@ -50,7 +50,7 @@ jobs:
       run: |
         git clone https://github.com/rustdesk-org/RustDeskTempTopMostWindow .work/topmost
         git -C .work/topmost checkout --detach "${{ steps.profile.outputs.helper_commit }}"
-        MSBuild.exe .work/topmost/WindowInjection/WindowInjection.vcxproj -p:Configuration=Release -p:Platform=x64 -p:TargetVersion=Windows10
+        MSBuild.exe .work/topmost/WindowInjection/WindowInjection.vcxproj -p:Configuration=Release -p:Platform=x64 -p:TargetVersion=Windows10 -p:PlatformToolset=v143
     - name: Bind helper digest to exact source
       run: |
         python3 - <<'PY'
@@ -188,9 +188,12 @@ jobs:
 
         patch="$PWD/.work/prepared-input/source/.github/patches/flutter_3.24.4_dropdown_menu_enableFilter.diff"
 
-        git -C "$sdk" apply --check "$patch"
-
-        git -C "$sdk" apply "$patch"
+        if ! git -C "$sdk" apply --reverse --check "$patch"; then
+          if ! git -C "$sdk" apply --reverse --check "$patch"; then
+            git -C "$sdk" apply --check "$patch"
+            git -C "$sdk" apply "$patch"
+          fi
+        fi
 
         '
     - uses: lukka/run-vcpkg@b1a0dd252f06b9e25b3c022a9a03bd7a427fb6a2
@@ -443,7 +446,7 @@ jobs:
       run: |
         git clone https://github.com/rustdesk-org/RustDeskTempTopMostWindow .work/topmost
         git -C .work/topmost checkout --detach "${{ steps.profile.outputs.helper_commit }}"
-        MSBuild.exe .work/topmost/WindowInjection/WindowInjection.vcxproj -p:Configuration=Release -p:Platform=ARM64 -p:TargetVersion=Windows10
+        MSBuild.exe .work/topmost/WindowInjection/WindowInjection.vcxproj -p:Configuration=Release -p:Platform=ARM64 -p:TargetVersion=Windows10 -p:PlatformToolset=v143
         python3 -c 'from scripts.build.windows_arm64 import pe; pe(".work/topmost/WindowInjection/ARM64/Release/WindowInjection.dll")'
     - name: Build and verify selected variant
       env:
