@@ -13,7 +13,11 @@ python3 scripts/platform/platform_commands.py "$source" macos "$PLATFORM_ARCH" s
 triplet=$(python3 -c 'import json;print(json.load(open(".work/platform-profile.json"))["triplet"])')
 "$VCPKG_ROOT/vcpkg" install --triplet "$triplet" --x-install-root="$VCPKG_ROOT/installed" --x-manifest-root="$source"
 # Follow the exact official macOS ARM deployment-target adjustments.
-python3 scripts/platform/platform_commands.py "$source" macos "$PLATFORM_ARCH" build
+if [[ "$PLATFORM_ARCH" == x86_64 && "$(uname -m)" == arm64 ]]; then
+    CARGO_BUILD_TARGET=x86_64-apple-darwin arch -x86_64 python3 scripts/platform/platform_commands.py "$source" macos "$PLATFORM_ARCH" build
+else
+    python3 scripts/platform/platform_commands.py "$source" macos "$PLATFORM_ARCH" build
+fi
 cd "$source"
 create-dmg --skip-jenkins --icon 'RustDesk.app' 200 190 --hide-extension 'RustDesk.app' --window-size 800 400 --app-drop-link 600 185 "rustdesk-$UPSTREAM_VERSION-$PLATFORM_ARCH-unsigned.dmg" ./flutter/build/macos/Build/Products/Release/RustDesk.app
 cd - >/dev/null
