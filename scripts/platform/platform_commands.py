@@ -19,6 +19,13 @@ for name in selected:
  if platform=='macos':
   # Official GNU sed spelling cannot be used with BSD sed on hosted macOS.
   script=script.replace('sed -i -e','sed -i \'\' -e')
+  if name=='Patch flutter':
+   script='\n'.join(
+    (f'if ! git apply --reverse --check {line.strip()[10:]}; then {line.strip()}; fi'
+     if line.strip().startswith('git apply ') and '--check' not in line
+     else line)
+    for line in script.splitlines()
+   )+'\n'
   if arch=='x86_64' and name=='Install build runtime':
    script="""
 brew install --force create-dmg || true
