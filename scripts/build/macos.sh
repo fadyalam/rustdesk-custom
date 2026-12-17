@@ -15,7 +15,7 @@ triplet=$(python3 -c 'import json;print(json.load(open(".work/platform-profile.j
 # Follow the exact official macOS ARM deployment-target adjustments.
 if [[ "$PLATFORM_ARCH" == x86_64 ]]; then
     rm -rf "$source/target/release/liblibrustdesk.dylib"
-    CARGO_BUILD_TARGET=x86_64-apple-darwin arch -x86_64 python3 scripts/platform/platform_commands.py "$source" macos "$PLATFORM_ARCH" build
+    ARCHPREFERENCE=x86_64 CARGO_BUILD_TARGET=x86_64-apple-darwin python3 scripts/platform/platform_commands.py "$source" macos "$PLATFORM_ARCH" build
     dylib="$(find "$source/flutter/build/macos/Build/Products/Release/RustDesk.app" -name liblibrustdesk.dylib | head -n 1)"
     if [[ -f "$source/target/x86_64-apple-darwin/release/liblibrustdesk.dylib" ]]; then
         cp -f "$source/target/x86_64-apple-darwin/release/liblibrustdesk.dylib" "$dylib"
