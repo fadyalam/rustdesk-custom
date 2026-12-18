@@ -15,7 +15,17 @@ triplet=$(python3 -c 'import json;print(json.load(open(".work/platform-profile.j
 # Follow the exact official macOS ARM deployment-target adjustments.
 if [[ "$PLATFORM_ARCH" == x86_64 ]]; then
     rm -rf "$source/target/release/liblibrustdesk.dylib"
-    ARCHPREFERENCE=x86_64 CARGO_BUILD_TARGET=x86_64-apple-darwin python3 scripts/platform/platform_commands.py "$source" macos "$PLATFORM_ARCH" build
+    "$VCPKG_ROOT/vcpkg" install --triplet x64-osx --x-install-root="$VCPKG_ROOT/installed" --x-manifest-root="$source"
+    vcpkg_prefix="$VCPKG_ROOT/installed/x64-osx"
+    test -f "$vcpkg_prefix/include/libavutil/attributes.h"
+    ARCHPREFERENCE=x86_64 \
+    CARGO_BUILD_TARGET=x86_64-apple-darwin \
+    VCPKGRS_TRIPLET=x64-osx \
+    PKG_CONFIG_PATH="$vcpkg_prefix/lib/pkgconfig:${PKG_CONFIG_PATH:-}" \
+    CPPFLAGS="-I$vcpkg_prefix/include ${CPPFLAGS:-}" \
+    CFLAGS="-I$vcpkg_prefix/include ${CFLAGS:-}" \
+    LDFLAGS="-L$vcpkg_prefix/lib ${LDFLAGS:-}" \
+    python3 scripts/platform/platform_commands.py "$source" macos "$PLATFORM_ARCH" build
     dylib="$(find "$source/flutter/build/macos/Build/Products/Release/RustDesk.app" -name liblibrustdesk.dylib | head -n 1)"
     if [[ -f "$source/target/x86_64-apple-darwin/release/liblibrustdesk.dylib" ]]; then
         cp -f "$source/target/x86_64-apple-darwin/release/liblibrustdesk.dylib" "$dylib"
