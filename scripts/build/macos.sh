@@ -18,7 +18,7 @@ if [[ "$PLATFORM_ARCH" == x86_64 ]]; then
     vcpkg_prefix="$VCPKG_ROOT/installed/x64-osx"
     if [[ ! -f "$vcpkg_prefix/include/libavutil/attributes.h" ]]; then
         rm -rf "$VCPKG_ROOT/installed/vcpkg" "$vcpkg_prefix" "$source/vcpkg_installed"
-        "$VCPKG_ROOT/vcpkg" install --triplet x64-osx --x-install-root="$VCPKG_ROOT/installed" --x-manifest-root="$source"
+        "$VCPKG_ROOT/vcpkg" install --triplet x64-osx --host-triplet=x64-osx --x-install-root="$VCPKG_ROOT/installed" --x-manifest-root="$source"
     fi
     test -f "$vcpkg_prefix/include/libavutil/attributes.h"
     ARCHPREFERENCE=x86_64 \
