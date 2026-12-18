@@ -17,6 +17,8 @@ for name in selected:
  s=next(s for s in job['steps'] if s.get('name')==name)
  script=render(s['run'],profile).replace('/workspace',str(root))
  if platform=='macos':
+  if arch=='x86_64' and name=='Build rustdesk':
+   script='sed -i \'\' -e "s/mac_arch = .*/mac_arch = \'x86_64\'/" build.py\n'+script
   # Official GNU sed spelling cannot be used with BSD sed on hosted macOS.
   script=script.replace('sed -i -e','sed -i \'\' -e')
   if name=='Patch flutter' and 'git apply ' in script:
