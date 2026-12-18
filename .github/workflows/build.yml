@@ -267,12 +267,7 @@ jobs:
 
         patch="$PWD/.work/prepared-input/source/.github/patches/flutter_3.24.4_dropdown_menu_enableFilter.diff"
 
-        if ! git -C "$sdk" apply --reverse --check "$patch"; then
-          if ! git -C "$sdk" apply --reverse --check "$patch"; then
-            git -C "$sdk" apply --check "$patch"
-            git -C "$sdk" apply "$patch"
-          fi
-        fi
+        if ! git -C "$sdk" apply --reverse --check "$patch"; then git -C "$sdk" apply --check "$patch" && git -C "$sdk" apply "$patch"; fi
 
         '
     - uses: lukka/run-vcpkg@b1a0dd252f06b9e25b3c022a9a03bd7a427fb6a2
