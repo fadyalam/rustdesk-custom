@@ -15,8 +15,11 @@ triplet=$(python3 -c 'import json;print(json.load(open(".work/platform-profile.j
 # Follow the exact official macOS ARM deployment-target adjustments.
 if [[ "$PLATFORM_ARCH" == x86_64 ]]; then
     rm -rf "$source/target/release/liblibrustdesk.dylib"
-    "$VCPKG_ROOT/vcpkg" install --triplet x64-osx --x-install-root="$VCPKG_ROOT/installed" --x-manifest-root="$source"
     vcpkg_prefix="$VCPKG_ROOT/installed/x64-osx"
+    if [[ ! -f "$vcpkg_prefix/include/libavutil/attributes.h" ]]; then
+        rm -rf "$VCPKG_ROOT/installed/vcpkg" "$vcpkg_prefix" "$source/vcpkg_installed"
+        "$VCPKG_ROOT/vcpkg" install --triplet x64-osx --x-install-root="$VCPKG_ROOT/installed" --x-manifest-root="$source"
+    fi
     test -f "$vcpkg_prefix/include/libavutil/attributes.h"
     ARCHPREFERENCE=x86_64 \
     CARGO_BUILD_TARGET=x86_64-apple-darwin \
