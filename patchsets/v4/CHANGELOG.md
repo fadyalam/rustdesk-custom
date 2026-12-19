@@ -21,6 +21,10 @@ Content revisions are independent of RustDesk versions. Legacy release allocatio
 
 ## Revision history
 
+### v4.3 — content-change
+
+- Fixed: Ad-hoc deep-sign `RustDesk.app` before packaging macOS DMGs so `FlutterMacOS.framework` matches the bundle Team ID.
+
 ### v4.2 — content-change
 
 Scope: common

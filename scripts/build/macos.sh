@@ -41,6 +41,7 @@ else
     python3 scripts/platform/platform_commands.py "$source" macos "$PLATFORM_ARCH" build
 fi
 cd "$source"
+codesign --force --deep --sign - ./flutter/build/macos/Build/Products/Release/RustDesk.app
 create-dmg --skip-jenkins --icon 'RustDesk.app' 200 190 --hide-extension 'RustDesk.app' --window-size 800 400 --app-drop-link 600 185 "rustdesk-$UPSTREAM_VERSION-$PLATFORM_ARCH-unsigned.dmg" ./flutter/build/macos/Build/Products/Release/RustDesk.app
 cd - >/dev/null
 if [[ "${BUILD_CHANNEL:-stable}" == ci ]]; then
