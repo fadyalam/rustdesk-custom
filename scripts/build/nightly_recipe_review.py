@@ -8,7 +8,7 @@ EVIDENCE_HEAD = 'f7a45b7991212f7b8aff32b93869928256102590'
 EVIDENCE_RUN = 47961398312
 COMMON = 'f52672c4f2739dac6cd7881d8678e4eba3a604294dfdb721274d656cdde179d4'
 PATCH_HASHES = {
-    'common':'7cd6ac399f1c3e5b68bedd730c7b0dd541d5bfa10b0fe549cf0ae95b6fd81eea',
+    'common':'9780837231c2c6408a430f0430dc219e9a2e0b633244df99159388b074e3854e',
     'sos':'076a08c0d4a710e19ce08fd6e77f0c207293868b98c83a6471ab9a77e5d40813',
 }
 PLATFORMS = {
@@ -38,7 +38,7 @@ def require(ok, message):
 def source(sha):
     require(sha==SOURCE,'exact reviewed source required')
     meta=patchsets.verify('v4')
-    require(meta['revision']==2 and meta['hashes']==PATCH_HASHES,'patch content changed after native CI')
+    require(meta['revision']==3 and meta['hashes']==PATCH_HASHES,'patch content changed after native CI')
     selected=patchsets.profile_for_version('1.5.4','ci',source_sha=sha)
     require(selected['selected']=='v4' and selected['source_match'] and
             selected['compatibility_test_only'] and not selected['stable_allowed'],

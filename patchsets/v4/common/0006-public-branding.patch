@@ -1,3 +1,4 @@
+# v4.3: pair custom branding release with ad-hoc deep-signed macOS bundle
 diff --git a/flutter/lib/common/branding.dart b/flutter/lib/common/branding.dart
 new file mode 100644
 index 0000000..350ebcf

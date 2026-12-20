@@ -17,7 +17,7 @@ RECORD = ROOT / 'docs/audits/stable-1.5.5-admission/review.json'
 SOURCE = 'c8fcee54fa301850cbe22190e0c2dc38ba4f67bf'
 HEAD = '744650883b63eb40d6245e3ed572cbc89a50835c'
 COMMON = 'f52672c4f2739dac6cd7881d8678e4eba3a604294dfdb721274d656cdde179d4'
-PATCH_HASHES = {"common":"7cd6ac399f1c3e5b68bedd730c7b0dd541d5bfa10b0fe549cf0ae95b6fd81eea","sos":"076a08c0d4a710e19ce08fd6e77f0c207293868b98c83a6471ab9a77e5d40813"}
+PATCH_HASHES = {"common":"9780837231c2c6408a430f0430dc219e9a2e0b633244df99159388b074e3854e","sos":"076a08c0d4a710e19ce08fd6e77f0c207293868b98c83a6471ab9a77e5d40813"}
 PLATFORMS = {"linux":"ec1318d8e03b9964ccaebceb09f28b73704f6e310bea2f669658116cc81ef1bb","windows":"7a835f1b6d13ac7027ebe0c06196be9f6e0cbdc6a3e582c6aba6430a580dd0f0","android":"65d6d514d7015d298c16b458fd8b5d561371c53fd2e9a5b54fbc6ec9719a00e2","macos":"0b56823564f7e75506fe9db8aa406e6e111dd363731c4eb08a2a5f5348b0f4d5"}
 RUNNERS = {
     'windows': {'x86_64': 'windows-2022', 'aarch64': 'windows-11-arm'},
@@ -36,7 +36,7 @@ def require(ok, message):
 def source(sha):
     require(sha == SOURCE, 'exact source required')
     meta = patchsets.verify('v4')
-    require(meta['revision'] == 2 and meta['hashes'] == PATCH_HASHES,
+    require(meta['revision'] == 3 and meta['hashes'] == PATCH_HASHES,
             'patch content drift')
     selection = patchsets.require_selection('1.5.5', 'v4', channel='ci', source_sha=sha)
     require(selection['source_match'] and selection['compatibility_test_only']
@@ -65,7 +65,7 @@ def validate_record(record):
     require(record.get('schema') == 'stable-155-native-recipe-review-v1'
             and record.get('upstream_repository') == 'rustdesk/rustdesk'
             and record.get('upstream_version') == '1.5.5'
-            and record.get('patchset') == 'v4' and record.get('patch_revision') == 2
+            and record.get('patchset') == 'v4' and record.get('patch_revision') == 3
             and record.get('patch_hashes') == PATCH_HASHES
             and record.get('common_signature') == COMMON
             and record.get('platform_signatures') == PLATFORMS
@@ -179,7 +179,7 @@ def inspect_source(tree):
             if (platform, arch) == ('macos', 'aarch64'):
                 macos_arm64_ci.check_profile(tree, p)
             profiles[f'{platform}-{arch}'] = {'signature': p['signature'], 'runner': runner}
-    return {'result': 'RECIPE_REVIEW_PASS', 'upstream_sha': SOURCE, 'patch_revision': 2,
+    return {'result': 'RECIPE_REVIEW_PASS', 'upstream_sha': SOURCE, 'patch_revision': 3,
             'patch_hashes': PATCH_HASHES, 'common_signature': COMMON, 'platforms': profiles,
             'targets': sorted(expected_targets()), 'historical_fixture_run': record['evidence']['run_id'],
             'historical_fixture_head': HEAD, 'stable_allowed': False, 'release_eligible': False,

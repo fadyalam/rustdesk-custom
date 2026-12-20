@@ -1,7 +1,7 @@
 {
   "id": "v4",
   "status": "candidate_only",
-  "revision": 2,
+  "revision": 3,
   "baseline": {
     "upstream_sha": "9724512429b053be04cdb843345e99ddcccdb80e",
     "upstream_version": "1.5.3",
@@ -17,7 +17,7 @@
     }
   },
   "hashes": {
-    "common": "7cd6ac399f1c3e5b68bedd730c7b0dd541d5bfa10b0fe549cf0ae95b6fd81eea",
+    "common": "9780837231c2c6408a430f0430dc219e9a2e0b633244df99159388b074e3854e",
     "sos": "076a08c0d4a710e19ce08fd6e77f0c207293868b98c83a6471ab9a77e5d40813"
   },
   "variants": {
@@ -114,6 +114,39 @@
         ],
         "compatibility": "Exact-context hunk checks on the three touched files passed at four upstream SHAs. Current target: RustDesk 1.5.4 7c980dfa24fedfc700df196adfe2d6db1912a7d8, hbb_common 4aa4ed26519b15ede45ca3fa5b955c687b4cd3ae.",
         "limitations": "Hosted full patch application, native build, packaging, runtime sessions and signing remain unverified. v4.1 fixture and recipe approvals remain historical evidence and must not qualify v4.2.",
+        "review_status": "reviewed"
+      },
+      {
+        "revision": 3,
+        "kind": "content-change",
+        "base_sha": "3ca7bc844630fcec8dc373de5a647de49a977409",
+        "before": {
+          "common": "7cd6ac399f1c3e5b68bedd730c7b0dd541d5bfa10b0fe549cf0ae95b6fd81eea",
+          "sos": "076a08c0d4a710e19ce08fd6e77f0c207293868b98c83a6471ab9a77e5d40813"
+        },
+        "after": {
+          "common": "9780837231c2c6408a430f0430dc219e9a2e0b633244df99159388b074e3854e",
+          "sos": "076a08c0d4a710e19ce08fd6e77f0c207293868b98c83a6471ab9a77e5d40813"
+        },
+        "scopes": [
+          "common"
+        ],
+        "categories": {
+          "Added": [],
+          "Changed": [],
+          "Fixed": [
+            "Ad-hoc deep-sign RustDesk.app before packaging macOS DMGs so FlutterMacOS.framework matches the bundle Team ID."
+          ],
+          "Removed": [],
+          "Security": [],
+          "Compatibility": []
+        },
+        "reason": "Ensure macOS DMG bundles pass Gatekeeper/dyld Team ID validation by ad-hoc deep-signing RustDesk.app prior to create-dmg.",
+        "references": [
+          "af1be71956326d4f4bd5049b7991360c92cefd43"
+        ],
+        "compatibility": "Official RustDesk 1.5.5 (c8fcee54fa301850cbe22190e0c2dc38ba4f67bf), hbb_common 4aa4ed26519b15ede45ca3fa5b955c687b4cd3ae.",
+        "limitations": "Ad-hoc deep signature satisfies local dyld Team ID matching without Apple Developer ID notarization.",
         "review_status": "reviewed"
       }
     ],

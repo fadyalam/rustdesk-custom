@@ -103,8 +103,8 @@ def main():
     require(git(tree, 'rev-parse', 'HEAD') == SOURCE, 'wrong official source')
     require(not git(tree, 'status', '--porcelain', '--untracked-files=all'), 'clean source required')
     meta = patchsets.verify('v4')
-    require(meta['revision'] == 2 and meta['hashes']['common'] ==
-            '7cd6ac399f1c3e5b68bedd730c7b0dd541d5bfa10b0fe549cf0ae95b6fd81eea',
+    require(meta['revision'] == 3 and meta['hashes']['common'] ==
+            '9780837231c2c6408a430f0430dc219e9a2e0b633244df99159388b074e3854e',
             'different patch revision; review required')
     common, _ = build_adapter.inspect(tree)
     require(common['upstream_version'] == '1.5.4', 'wrong official version')

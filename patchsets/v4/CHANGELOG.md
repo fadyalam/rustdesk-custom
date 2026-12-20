@@ -21,6 +21,42 @@ Content revisions are independent of RustDesk versions. Legacy release allocatio
 
 ## Revision history
 
+### v4.3 — content-change
+
+Scope: common
+
+Reason: Ensure macOS DMG bundles pass Gatekeeper/dyld Team ID validation by ad-hoc deep-signing RustDesk.app prior to create-dmg.
+
+#### Added
+
+
+#### Changed
+
+
+#### Fixed
+
+- Ad-hoc deep-sign RustDesk.app before packaging macOS DMGs so FlutterMacOS.framework matches the bundle Team ID.
+
+#### Removed
+
+
+#### Security
+
+
+#### Compatibility
+
+
+References: af1be71956326d4f4bd5049b7991360c92cefd43
+
+Upstream compatibility: Official RustDesk 1.5.5 (c8fcee54fa301850cbe22190e0c2dc38ba4f67bf), hbb_common 4aa4ed26519b15ede45ca3fa5b955c687b4cd3ae.
+
+Known limitations: Ad-hoc deep signature satisfies local dyld Team ID matching without Apple Developer ID notarization.
+
+Allocation base: `3ca7bc844630fcec8dc373de5a647de49a977409`
+
+- common: `7cd6ac399f1c3e5b68bedd730c7b0dd541d5bfa10b0fe549cf0ae95b6fd81eea` → `9780837231c2c6408a430f0430dc219e9a2e0b633244df99159388b074e3854e`
+- sos: `076a08c0d4a710e19ce08fd6e77f0c207293868b98c83a6471ab9a77e5d40813` → `076a08c0d4a710e19ce08fd6e77f0c207293868b98c83a6471ab9a77e5d40813`
+
 ### v4.2 — content-change
 
 Scope: common

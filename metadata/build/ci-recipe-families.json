@@ -23,9 +23,9 @@
         "windows": "7a835f1b6d13ac7027ebe0c06196be9f6e0cbdc6a3e582c6aba6430a580dd0f0"
       },
       "patchset": "v4",
-      "patch_revision": 2,
+      "patch_revision": 3,
       "patch_hashes": {
-        "common": "7cd6ac399f1c3e5b68bedd730c7b0dd541d5bfa10b0fe549cf0ae95b6fd81eea",
+        "common": "9780837231c2c6408a430f0430dc219e9a2e0b633244df99159388b074e3854e",
         "sos": "076a08c0d4a710e19ce08fd6e77f0c207293868b98c83a6471ab9a77e5d40813"
       },
       "ci_only": true,
